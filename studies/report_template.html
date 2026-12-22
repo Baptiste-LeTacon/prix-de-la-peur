@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le prix de la peur</title>
+<meta name="claude:search" content="Rapport interactif en français sur la prime de volatilité : le risque annoncé par les options comparé au risque réel, de 2008 à 2025. On y suit chaque mois, on règle la taille d'une position de vendeur d'options et on voit la pire perte. Style de page de journal financier, fond rose pâle, graphiques bleu canard et bordeaux. Aussi : variance risk premium, VIX, short volatility.">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffe9e1,#1c1512);--deep:light-dark(#fbd7ca,#2a1f1a);--ink:light-dark(#1a1817,#f8ece6);--soft:light-dark(#5f514b,#c3aea5);--line:light-dark(#e3bfb2,#4a3830);--up:light-dark(#0d7680,#3fb3bd);--down:light-dark(#990f3d,#f0668c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Libre Franklin",Arial,sans-serif;overflow-x:clip}
+section,header,footer{padding:clamp(28px,4vw,60px) max(5vw,16px,(100vw - 1180px)/2)}
+.deep{background:var(--deep)}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;font-weight:800;margin:0 0 14px;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,34px);line-height:1.12;font-weight:800;margin:0 0 12px;letter-spacing:-.01em;text-wrap:balance}
+h3{font-size:18px;margin:0 0 6px}p{margin:0 0 14px;max-width:68ch}.wide p{max-width:68ch}
+.lead{font-size:19px;max-width:62ch}.text{max-width:1180px}.note{color:var(--soft);font-size:14.5px}
+header .text{margin-bottom:10px}svg{display:block;width:100%;overflow:visible}svg text{font:13px "Libre Franklin",Arial,sans-serif;fill:var(--soft)}svg .b{fill:var(--ink);font-weight:600}
+.key{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14.5px;margin-bottom:8px}.key i{display:inline-block;width:12px;height:12px;margin-right:7px;vertical-align:-1px}
+.read{min-height:26px;font-size:15px;font-weight:600;margin:8px 0 6px}
+.grid{display:grid;gap:28px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.tests{display:grid;gap:0}.test{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:6px 36px;padding:22px 0;border-top:1px solid var(--line)}
+.test b.v{font-size:22px;font-weight:800;display:block;line-height:1.2}.test p{margin:0}.yes{color:var(--up)}.no{color:var(--down)}
+.big{font-size:clamp(28px,4vw,42px);font-weight:800;line-height:1.1;display:block;font-variant-numeric:tabular-nums}
+.ctl{display:flex;flex-wrap:wrap;gap:16px 36px;align-items:center;margin-bottom:18px}.ctl label{font-weight:600}input[type=range]{width:min(100%,340px);height:44px;accent-color:var(--down);display:block}
+.ctl .c{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}input[type=checkbox]{width:22px;height:22px;accent-color:var(--up)}
+:focus-visible{outline:3px solid var(--up);outline-offset:3px}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:16px 28px;margin-bottom:22px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:9px 0 9px 18px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left;padding-left:0}th{font-size:14px;color:var(--soft);font-weight:600}
+a{color:inherit;text-underline-offset:3px}ul{max-width:68ch;padding-left:20px;margin-top:0}li{margin-bottom:9px}nav{display:flex;gap:22px;overflow-x:auto;padding:12px max(5vw,16px,(100vw - 1180px)/2);border-bottom:1px solid var(--line);font-size:15px}nav a{flex:none;padding:6px 0}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+@media(max-width:640px){.test{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header>
+<h1>La peur se paie trop cher [[pct_months]] mois sur 100. Les autres mois présentent l'addition.</h1>
+<p class="lead">Chaque mois de 2008 à 2025, les options sur l'indice américain S&amp;P 500 annoncent un risque. Voici ce qu'aurait gagné ou perdu quelqu'un qui le vend, face au risque qui est vraiment arrivé.</p>
+<div class="key"><span><i style="background:var(--up)"></i>risque annoncé trop élevé : le vendeur gagne</span><span><i style="background:var(--down)"></i>risque sous-estimé : le vendeur perd</span></div>
+<svg id="months" height="400" role="img" aria-label="Gain mensuel d'un vendeur de variance, en points de volatilité, de 2008 à 2025"></svg>
+<p class="read" id="monthsRead" aria-live="polite">Touchez ou survolez un mois pour le lire.</p>
+<p class="note">Unité : point de volatilité. Un gain de 4 veut dire que les options annonçaient environ 4 points de volatilité de trop.</p>
+</header>
+<nav class="deep" aria-label="Sections"><a href="#idee">L'idée</a><a href="#tests">Les cinq questions</a><a href="#levier">Vendre la peur</a><a href="#krachs">Les krachs</a><a href="#chute">Le prix d'une chute</a><a href="#ailleurs">Ailleurs</a><a href="#controle">Peut-on y croire ?</a></nav>
+
+<section id="idee"><h2>Une option est une assurance, et son prix cache une prévision</h2>
+<div class="grid"><div><p>Un assureur auto demande plus que le coût moyen des accidents. Le surplus paie le risque qu'il porte. Les options fonctionnent de la même façon : celui qui a peur d'une chute en achète, celui qui en vend encaisse une prime.</p>
+<p>Du prix d'une option, on déduit la <b>volatilité implicite</b> : l'ampleur des mouvements qui rendrait ce prix juste. Le VIX en est la version la plus connue. À 20, il annonce des mouvements d'environ 1,3 % par jour.</p></div>
+<div><p>Ensuite, on attend un mois et on mesure la <b>volatilité réalisée</b>, celle qui est arrivée. L'écart entre les deux est la prime de volatilité, le prix de la peur.</p>
+<p>Le mois médian, cette prime vaut <b>[[median_points|1]] points</b>. Mais entre février et mars 2020, la perte est de <b>[[worst_points|0]] points</b> : environ [[months_erased|0]] mois ordinaires effacés d'un coup.</p></div></div></section>
+
+<section id="tests" class="deep"><h2>Cinq questions, posées avant de voir les réponses</h2>
+<p>Le protocole a été enregistré avant le premier calcul de gain. Un « oui » exige un résultat significatif après correction pour cinq tests, et de même signe sur les deux moitiés de la période.</p>
+<div class="tests">
+<div class="test"><div><h3>Peut-on récolter la prime après les vrais frais ?</h3><p>On vend chaque mois un call et un put au cours du marché, puis on se couvre tous les jours avec des actions. Le gain baisse avec le temps : [[tests.harvest.halves.2008-2016.value|2+]] % par mois jusqu'en 2016, [[tests.harvest.halves.2017-2025.value|2+]] % ensuite. Environ [[market_share|0]] % de ce gain vient simplement du fait que la bourse a monté. Il se retrouve sur les petites entreprises (IWM), pas sur le Nasdaq (QQQ).</p></div><div><b class="v yes">Oui, mais de moins en moins</b><p>[[tests.harvest.value|2+]] % du montant couvert par mois<br><span class="note">intervalle à 95 % : [[tests.harvest.low|2+]] à [[tests.harvest.high|2+]] ; p corrigé [[tests.harvest.holm|3]]</span></p></div></div>
+<div class="test"><div><h3>Le gain survit-il si le vendeur s'assure contre un krach ?</h3><p>Même vente, mais on achète aussi un put et un call très éloignés, qui limitent la perte. L'assurance absorbe [[insurance_share|0]] % du gain moyen. L'essentiel de la prime ressemble donc au salaire de celui qui accepte de porter le krach.</p></div><div><b class="v no">Pas démontré</b><p>[[tests.insured.value|2+]] % par mois<br><span class="note">intervalle : [[tests.insured.low|2+]] à [[tests.insured.high|2+]] ; plus petit effet visible : [[tests.insured.detectable|2]] %</span></p></div></div>
+<div class="test"><div><h3>La volatilité annoncée dépasse-t-elle en moyenne celle qui arrive ?</h3><p>La plupart des mois, oui. Mais quelques mois pèsent si lourd que la moyenne reste incertaine sur 18 ans. Avec le VIX officiel depuis 1990, donc deux fois plus de recul, elle devient nette : [[history.all.value|1+]] points (<i>t</i> = [[history.all.t|1]]).</p></div><div><b class="v no">Pas démontré sur 2008-2025</b><p>[[tests.premium.value|1+]] point de volatilité<br><span class="note">intervalle : [[tests.premium.low|1+]] à [[tests.premium.high|1+]] ; p corrigé [[tests.premium.holm|2]]</span></p></div></div>
+<div class="test"><div><h3>La peur de la baisse coûte-t-elle plus cher que l'espoir de la hausse ?</h3><p>Les puts affichent une volatilité plus haute, mais les mois de baisse sont aussi plus agités que les mois de hausse. Une fois couverts, ce sont les calls vendus qui rapportent le plus sur le S&amp;P 500 ; sur les petites entreprises, c'est l'inverse.</p></div><div><b class="v no">Pas démontré, plutôt l'inverse</b><p>[[tests.downside.value|1+]] point (put moins call)<br><span class="note">intervalle : [[tests.downside.low|1+]] à [[tests.downside.high|1+]] ; p corrigé [[tests.downside.holm|2]]</span></p></div></div>
+<div class="test"><div><h3>Les options en savent-elles plus que les cours passés ?</h3><p>Un modèle simple, nourri de la volatilité d'hier, de la semaine et du mois, prévoit aussi bien le mois suivant que le VIX. Les deux battent largement l'idée que le mois prochain ressemblera au précédent.</p></div><div><b class="v no">Pas démontré</b><p>erreur de [[forecast.vix|3]] pour le VIX, [[forecast.har|3]] pour le modèle<br><span class="note">mois précédent recopié : [[forecast.last_month|3]] ; p corrigé [[tests.knowledge.holm|2]]</span></p></div></div>
+</div></section>
+
+<section id="levier"><h2>Vendez la peur vous-même, et choisissez votre taille</h2>
+<p>Ce sont les vraies opérations de l'étude, frais compris. La taille dit combien de fois votre capital vous couvrez à chaque vente. Les intérêts sur le capital ne sont pas comptés.</p>
+<div class="ctl"><div><label for="size">Taille : <span id="sizeV"></span></label><input type="range" id="size" min="1" max="20" value="5"></div><label class="c" for="ins"><input type="checkbox" id="ins">Acheter l'assurance contre le krach</label></div>
+<div class="out"><div><span class="big" id="oGrow"></span>par an</div><div><span class="big" id="oFall"></span>pire chute depuis un sommet</div><div><span class="big" id="oWorst"></span><span id="oWhen"></span></div></div>
+<svg id="wealth" height="320" role="img" aria-label="Évolution de 100 euros investis"></svg><p class="read" id="wealthRead" aria-live="polite"></p>
+<p class="note">Échelle logarithmique : une même hauteur correspond au même pourcentage. L'histoire n'offre qu'un tirage ; en rebattant les mois par blocs sur dix ans, à taille 10, le capital tombe sous la moitié dans [[half_lost_10|0]] % des cas.</p></section>
+
+<section id="krachs" class="deep"><h2>Pendant trois krachs, jour par jour</h2><p>Gain cumulé depuis la vente, en % du montant couvert. Le 3 avril 2025, la position perd 3 % en une séance, sans laisser le temps d'en sortir.</p>
+<div class="key"><span><i style="background:var(--down)"></i>sans assurance</span><span><i style="background:var(--up)"></i>avec assurance</span></div><div class="grid" id="crash"></div></section>
+
+<section id="chute"><h2>Sur cette période, les chutes ont été payées plus souvent qu'elles ne sont arrivées</h2>
+<p>Les prix de tous les strikes contiennent une probabilité pour chaque niveau de cours. On la compare à ce qui s'est passé à l'échéance, environ un mois plus tard.</p>
+<div class="key"><span><i style="background:var(--down)"></i>probabilité payée dans les options</span><span><i style="background:var(--up)"></i>fréquence réelle</span></div><svg id="fear" height="270" role="img" aria-label="Probabilité payée et fréquence réelle de chute"></svg>
+<p class="note" style="margin-top:14px">Une chute de plus de 10 % n'est arrivée que [[count10|0]] fois sur [[n10|0]] : l'écart est plausible, pas prouvé (<i>t</i> = [[t10|1]]). Entre 1928 et 2007, ces chutes sont arrivées [[since10|1]] % du temps, une fréquence proche. La probabilité lue dans les prix mélange la prévision et l'aversion au risque ; ce n'est pas une prévision pure.</p></section>
+
+<section id="ailleurs" class="deep"><h2>La même prime existe sur l'or, le pétrole et les obligations</h2><p>Indice de volatilité de chaque marché contre la volatilité des 30 jours suivants, une fois par mois. Moyenne et intervalle à 95 %, en points de volatilité.</p><svg id="else" role="img" aria-label="Prime moyenne par marché"></svg><p class="read" id="elseRead" aria-live="polite"></p>
+<p class="note">Ces marchés n'ont pas tous la même durée d'historique, et ils connaissent les mêmes krachs : ce ne sont pas onze preuves séparées.</p></section>
+
+<section id="controle"><h2>Peut-on croire ces chiffres ?</h2>
+<div class="grid"><div><span class="big">[[machine.SPY.correlation|3]]</span><p>de corrélation entre le VIX officiel et celui que nous recalculons depuis les prix d'options, sur [[machine.SPY.days|0]] jours. L'écart médian est de [[machine.SPY.median_gap|1]] point.</p></div>
+<div><span class="big">0, puis 5</span><p>points gagnés dans les marchés simulés, quand on vend la volatilité au juste prix, puis 5 points trop cher. Le moteur retrouve la bonne réponse dans les deux cas.</p></div>
+<div><span class="big">0,98</span><p>de corrélation avec un second calcul, écrit à part, des gains de chaque vente. Il a aussi montré que les deltas livrés avec les données sont faux certains mois de 2009 ; l'étude recalcule les siens.</p></div></div>
+<h3 style="margin-top:22px">Le résultat principal change-t-il si l'on change les règles ?</h3><div class="scroll"><table id="rob"><thead><tr><th>Vente du straddle couvert</th><th>% par mois</th><th>t</th></tr></thead><tbody></tbody></table></div>
+<h3 style="margin-top:32px">Ce que l'étude ne dit pas</h3><ul>
+<li>Les données d'options sont gratuites et viennent d'un miroir public, dont la source première n'est pas établie. Elles collent au VIX officiel, mais ne valent pas une base professionnelle.</li>
+<li>On suppose pouvoir vendre au prix d'achat affiché à 16 h et se couvrir au cours de clôture. Le dépôt de garantie n'est pas modélisé, or un courtier peut fermer la position au pire moment.</li>
+<li>Les options sur ETF peuvent être exercées avant l'échéance. L'étude les garde toutes jusqu'au bout.</li>
+<li>Dix-huit ans ne contiennent que trois grandes secousses. Tout ce qui concerne les extrêmes repose sur quelques mois.</li></ul>
+<details><summary>Formules utilisées</summary><ul>
+<li><b>Variance implicite</b> : σ²T = 2e<sup>rT</sup> Σ (ΔK/K²) Q(K) − (F/K₀ − 1)², la formule du VIX.</li>
+<li><b>Gain du vendeur de variance</b> : (σ²<sub>implicite</sub> − σ²<sub>réalisée</sub>) / 2σ<sub>implicite</sub>.</li>
+<li><b>Gain d'une option vendue et couverte</b> : environ Σ ½ Γ S² (σ²<sub>implicite</sub> Δt − r²). On gagne quand le marché bouge moins que prévu.</li>
+<li><b>Probabilité de finir sous K</b> : pente du prix du put en fonction de K, sur un smile lissé par SVI.</li></ul></details></section>
+<footer class="deep"><p class="note">Données du 2 janvier 2008 au 12 décembre 2025, [[n_trades|0]] ventes mensuelles. Sources : chaînes d'options SPY, QQQ et IWM (jeu de P. Dubach, licence MIT) ; indices du Cboe et cours via Yahoo Finance. Code, protocole et limites : <a href="https://github.com/Baptiste-LeTacon/prix-de-la-peur">github.com/Baptiste-LeTacon/prix-de-la-peur</a>. Projet d'apprentissage développé avec Claude, pas un conseil d'investissement.</p></footer>
+<script>{
+const D=/*DATA*/;
+const $=i=>document.getElementById(i),f=(x,n=1,s)=>(s&&x>0?'+':'')+x.toFixed(n).replace('.',',').replace('-','−');
+const day=s=>new Date(s+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'});
+const T=(x,y,s,a='start',c='')=>`<text x="${x}" y="${y}" text-anchor="${a}" class="${c}">${s}</text>`;
+const L=(x1,y1,x2,y2,c='var(--line)',w=1)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"/>`;
+const near=(e,s,n,l,r)=>{const b=s.getBoundingClientRect();return Math.max(0,Math.min(n-1,Math.floor((e.clientX-b.left-l)/(b.width-l-r)*n)))};
+const hover=(s,n,l,r,go)=>['pointermove','pointerdown'].forEach(k=>s.addEventListener(k,e=>go(near(e,s,n,l,r))));
+const M=D.months,mS=$('months');
+const drawM=()=>{const W=mS.clientWidth,H=400,l=44,r=4,n=M.length,y=v=>34+(22-v)/(22+215)*(H-60),bw=(W-l-r)/n;let h='';
+ for(const v of[0,-50,-100,-150,-200])h+=L(l,y(v),W-r,y(v),v?'var(--line)':'var(--ink)')+T(l-8,y(v)+4,f(v,0),'end');
+ M.forEach((m,i)=>{const p=m.p;if(p==null)return;h+=`<rect data-i="${i}" x="${l+i*bw}" y="${Math.min(y(0),y(p))}" width="${Math.max(bw-(bw>4?1.5:.4),1)}" height="${Math.max(Math.abs(y(p)-y(0)),1)}" fill="var(--${p>0?'up':'down'})"/>`});
+ let last='';M.forEach((m,i)=>{const a=m.a.slice(0,4);if(a!==last&&(+a)%(W<600?6:3)===2)h+=T(l+i*bw,H-4,a);last=a});
+ const X=i=>l+i*bw,k=d=>M.findIndex(m=>m.a===d),A=k('2020-02-21'),B=k('2008-09-19'),C=k('2025-03-21');
+ h+=T(X(A)-10,y(-196),'Mars 2020','end','b')+T(X(A)-10,y(-196)+18,f(M[A].p,0)+' points','end');
+ h+=T(X(B)+12,y(-84),'Octobre 2008','start','b')+T(X(B)+12,y(-84)+18,f(M[B].p,0)+' points');
+ h+=T(X(C)-8,y(M[C].p)-2,'Avril 2025','end','b')+T(X(C)-8,y(M[C].p)+16,f(M[C].p,0)+' points','end');mS.innerHTML=h};
+hover(mS,M.length,44,4,i=>{const m=M[i];if(m.p==null)return;mS.querySelectorAll('rect').forEach(r=>r.style.opacity=+r.dataset.i===i?1:.45);$('monthsRead').textContent=`${day(m.a)} au ${day(m.b)} : annoncé ${f(m.v)}, réalisé ${f(m.r)}, gain du vendeur ${f(m.p,1,1)} points`});
+mS.addEventListener('pointerleave',()=>mS.querySelectorAll('rect').forEach(r=>r.style.opacity=1));
+const wS=$('wealth');let path=[],dates=[];
+const drawW=()=>{const k=+$('size').value,ins=$('ins').checked,S=D[ins?'protected':'straddle'];let w=100,top=100,dd=0,wi=0;path=[100];dates=[S[0].a];
+ S.forEach((t,i)=>{w=Math.max(w*(1+k*t.g/100),0);path.push(w);dates.push(t.b);top=Math.max(top,w);dd=Math.max(dd,1-w/top);if(t.g<S[wi].g)wi=i});
+ const yrs=S.length/12,g=w>0?((w/100)**(1/yrs)-1)*100:-100;
+ $('sizeV').textContent=k+' fois le capital';$('oGrow').textContent=f(g,1,1)+' %';$('oFall').textContent=f(-dd*100,0)+' %';$('oWorst').textContent=f(Math.max(k*S[wi].g,-100),0)+' %';$('oWhen').textContent='pire mois, vente du '+day(S[wi].a);
+ const W=wS.clientWidth,H=320,l=62,r=4,lo=Math.max(Math.min(...path),1),hi=Math.max(...path,150),a=Math.log(lo*.85),b=Math.log(hi*1.1),y=v=>10+(b-Math.log(Math.max(v,1)))/(b-a)*(H-40),x=i=>l+i/(path.length-1)*(W-l-r);let h='';
+ for(const v of[1,3,10,30,100,300,1000,3000,10000,30000])if(v>=lo*.85&&v<=hi*1.1)h+=L(l,y(v),W-r,y(v),v===100?'var(--soft)':'var(--line)')+T(l-8,y(v)+4,v.toLocaleString('fr-FR')+' €','end');
+ let last='';dates.forEach((d,i)=>{const q=d.slice(0,4);if(q!==last&&(+q)%(W<600?6:3)===2)h+=T(x(i),H-4,q);last=q});
+ h+=`<polyline fill="none" stroke="var(--${ins?'up':'down'})" stroke-width="2.5" stroke-linejoin="round" points="${path.map((v,i)=>x(i)+','+y(v)).join(' ')}"/><circle id="dot" r="0" fill="var(--ink)"/>`;wS.innerHTML=h;wS._=(i)=>{$('dot').setAttribute('r',5);$('dot').setAttribute('cx',x(i));$('dot').setAttribute('cy',y(path[i]))};
+ $('wealthRead').textContent=w>0?`100 € deviennent ${Math.round(w).toLocaleString('fr-FR')} € en ${f(yrs,0)} ans.`:'Ruine : le capital tombe à zéro.'};
+wS.addEventListener('pointermove',e=>{const i=near(e,wS,path.length,62,4);wS._(i);$('wealthRead').textContent=`${day(dates[i])} : ${Math.round(path[i]).toLocaleString('fr-FR')} €`});
+$('size').addEventListener('input',drawW);$('ins').addEventListener('change',drawW);
+$('crash').innerHTML=D.crashes.map((c,i)=>`<div><h3>${c.name}</h3><svg id="c${i}" height="230" role="img" aria-label="${c.name}"></svg><p class="note" id="cr${i}" style="margin-top:6px"></p></div>`).join('');
+const cum=a=>a.reduce((o,v)=>(o.push(o[o.length-1]+v),o),[0]);
+const drawC=()=>D.crashes.forEach((c,i)=>{const s=$('c'+i),W=s.clientWidth,H=230,l=34,r=40,A=cum(c.straddle),B=cum(c.protected),y=v=>12+(1.5-v)/8*(H-40),x=j=>l+j/(A.length-1)*(W-l-r);let h='';
+ for(const v of[0,-2,-4,-6])h+=L(l,y(v),W-r,y(v),v?'var(--line)':'var(--soft)')+T(l-7,y(v)+4,f(v,0),'end');
+ for(const[P,k]of[[B,'up'],[A,'down']])h+=`<polyline fill="none" stroke="var(--${k})" stroke-width="2.5" stroke-linejoin="round" points="${P.map((v,j)=>x(j)+','+y(v)).join(' ')}"/>`;
+ const a=A[A.length-1],b=B[B.length-1],gap=Math.abs(y(a)-y(b))<15?(15-Math.abs(y(a)-y(b)))/2:0,u=a<b?1:-1;
+ h+=T(W-r+5,y(a)+4+u*gap,f(a),'start','b')+T(W-r+5,y(b)+4-u*gap,f(b),'start','b')+T(l,H-4,day(c.days[0]).slice(0,-5))+T(W-r,H-4,day(c.days[c.days.length-1]).slice(0,-5),'end');s.innerHTML=h;
+ let w=c.straddle.indexOf(Math.min(...c.straddle));$('cr'+i).textContent=`Pire séance sans assurance : ${f(c.straddle[w],1)} %, le ${day(c.days[w+1])}.`});
+const fS=$('fear');
+const drawF=()=>{const W=fS.clientWidth,l=W<560?118:190,r=50,rh=66;let h='';D.fear.forEach((q,i)=>{const y=i*rh+8,k=(W-l-r)/D.fear[D.fear.length-1].priced;h+=T(0,y+24,q.name,'start','b');[[q.priced,'down'],[q.happened,'up']].forEach(([v,c],j)=>{h+=`<rect x="${l}" y="${y+j*22}" width="${v*k}" height="20" rx="3" fill="var(--${c})"/>`+T(l+v*k+7,y+j*22+15,f(v*100,1)+' %','start','b')})});fS.innerHTML=h};
+const eS=$('else');
+const drawE=()=>{const E=D.elsewhere,W=eS.clientWidth,l=W<560?126:190,r=20,rh=34,H=E.length*rh+30,lo=-4,hi=6.5,x=v=>l+(v-lo)/(hi-lo)*(W-l-r);eS.setAttribute('height',H);let h='';
+ for(const v of[-4,-2,0,2,4,6])h+=L(x(v),0,x(v),H-26,v?'var(--line)':'var(--ink)')+T(x(v),H-6,f(v,0,1),'middle');
+ E.forEach((e,i)=>{const y=i*rh+17,c=e.low>0?'var(--up)':'var(--soft)';h+=`<g data-i="${i}">${T(0,y+5,e.name,'start','b')}${L(x(Math.max(e.low,lo)),y,x(Math.min(e.high,hi)),y,c,3)}<circle cx="${x(e.value)}" cy="${y}" r="6" fill="${c}"/><rect x="0" y="${y-17}" width="${W}" height="${rh}" fill="transparent"/></g>`});eS.innerHTML=h};
+const eRead=e=>{const g=e.target.closest('g');if(!g)return;const q=D.elsewhere[g.dataset.i];$('elseRead').textContent=`${q.name}, depuis ${q.from.slice(0,4)} : ${f(q.value,1,1)} points en moyenne, ${f(q.won*100,0)} % de mois gagnants, pire mois ${f(q.worst,0)}`};
+eS.addEventListener('pointermove',eRead);eS.addEventListener('pointerdown',eRead);
+$('rob').tBodies[0].innerHTML=D.robust.map(q=>`<tr><td>${q.name}</td><td>${f(q.value,2,1)}</td><td>${f(q.t,1)}</td></tr>`).join('');
+const all=()=>{drawM();drawW();drawC();drawF();drawE()};const ro=new ResizeObserver(all);ro.observe(mS);all();
+}</script></body></html>
