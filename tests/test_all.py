@@ -126,5 +126,5 @@ def test_strip_skips_strikes_that_were_not_listed_that_day():
     book, _ = simulate.market(0.2, 0.3, seed=1)
     full = strip.strip_variance(book, 0)
     for table in (book.bid, book.ask, book.mid):
-        table[:, 0, [20, 21, 22]] = np.nan
+        table[:, 0, [10, 11, 12, 30]] = np.nan
     assert strip.strip_variance(book, 0) == pytest.approx(full, rel=0.02)

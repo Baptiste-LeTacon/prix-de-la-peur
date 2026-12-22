@@ -20,12 +20,11 @@ def strip_variance(book: Book, row: int) -> float:
     """
     years, forward, growth = book.years[row], book.forward[row], book.growth[row]
     put, call = book.mid[0, row], book.mid[1, row]
-    below = np.flatnonzero(book.strikes <= forward)
+    quoted = ~np.isnan(put) & ~np.isnan(call)
+    below = np.flatnonzero((book.strikes <= forward) & quoted)
     if years <= 0 or len(below) == 0:
         return np.nan
     centre = below[-1]
-    if np.isnan(put[centre]) or np.isnan(call[centre]):
-        return np.nan
     listed = ~np.isnan(book.bid[:, row])
     puts = _walk(put, listed[0], range(centre - 1, -1, -1))
     calls = _walk(call, listed[1], range(centre + 1, len(book.strikes)))
