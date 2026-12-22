@@ -123,5 +123,5 @@ Sinon, on répond « pas démontré » et on donne l'effet le plus petit que l'�
    plus haut strike coté sous le cours à terme. Le test passe à 213 mois, la prime de +1,4 à
    +1,7 point ; la réponse reste « pas démontré ». Les quatre autres tests ne changent pas.
 3. **Un mois manquant.** Le 17 septembre 2021, les prix d'achat du fichier dépassent les prix
-   de vente. La règle de validité écarte ce mois des tests 1, 2, 3 et 5. Une aile et un call
-   manquent aussi chacun un autre mois.
+   de vente. La règle de validité écarte ce mois des tests 1, 2, 3 et 5. Les
+   calls à 10 et 25 delta manquent aussi pour l'opération de juillet 2014 (tests 3 et 5).
