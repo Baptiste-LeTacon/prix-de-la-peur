@@ -115,4 +115,13 @@ Sinon, on répond « pas démontré » et on donne l'effet le plus petit que l'�
 
 ## Écarts au protocole
 
-Aucun pour l'instant.
+1. **Strikes non cotés ce jour-là.** Le premier VIX reconstruit s'écartait de l'officiel de 20
+   points les jours de krach : un strike ajouté plus tard à la cote comptait comme une
+   option sans acheteur et coupait la bande trop tôt. Corrigé avant tout calcul de prime.
+2. **Strike central.** Après la première exécution, le test 1 ne portait que sur 160 mois sur
+   214, parce que le strike central choisi n'était parfois pas coté. On prend désormais le
+   plus haut strike coté sous le cours à terme. Le test passe à 213 mois, la prime de +1,4 à
+   +1,7 point ; la réponse reste « pas démontré ». Les quatre autres tests ne changent pas.
+3. **Un mois manquant.** Le 17 septembre 2021, les prix d'achat du fichier dépassent les prix
+   de vente. La règle de validité écarte ce mois des tests 1, 2, 3 et 5. Une aile et un call
+   manquent aussi chacun un autre mois.
