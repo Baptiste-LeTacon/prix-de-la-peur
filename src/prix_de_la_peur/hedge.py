@@ -7,6 +7,7 @@ expiry, where each option is worth its intrinsic value.
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass
 
 import numpy as np
@@ -17,6 +18,9 @@ from .book import Book
 
 COMMISSION = 0.65 / 100  # dollars per share of underlying, one contract covering 100 shares
 SHARE_COST = 1e-4
+# Price shocks replayed by the broker; the position must be able to pay the worst one.
+SHOCKS = {"minimal": np.linspace(-0.08, 0.06, 10), "strict": np.linspace(-0.15, 0.15, 10)}
+MARGIN_FLOOR = 0.375  # dollars per share of underlying, for each option sold
 
 
 @dataclass(frozen=True)
@@ -40,6 +44,7 @@ class Trade:
     option_cost: float
     share_cost: float
     daily: pd.Series  # gain after costs, day by day
+    margin: pd.DataFrame  # at each close before expiry: money required, cost of closing
 
     @property
     def net(self) -> float:
@@ -97,11 +102,13 @@ def run(
     hedged: bool = True,
     option_cost: float = 1.0,
     share_cost: float = SHARE_COST,
+    tilt: Callable | None = None,
 ) -> Trade:
     """Hold the legs from `row` to expiry, adjusting the shares at every close.
 
     `delay=1` trades today's shares with yesterday's delta. `option_cost` multiplies the
-    half-spread and the commission.
+    half-spread and the commission. `tilt(book, rows, positions, call_deltas, years)` says how
+    much each volatility should move for a 100 % move of the price; the hedge then covers it.
     """
     path = prices.loc[book.days[row] : book.expiry]
     days, spot = path.index, path["close"].to_numpy()
@@ -114,10 +121,11 @@ def run(
     basis = book.forward[rows] / (book.spot[rows] * book.growth[rows])
     forward = spot * basis * np.exp(rate * years)
 
-    strikes = book.strikes[[leg.strike for leg in legs]]
+    positions = [leg.strike for leg in legs]
+    strikes = book.strikes[positions]
     signs = np.array([leg.sign for leg in legs], dtype=float)
     quantity = np.array([leg.quantity for leg in legs])
-    vol = pd.DataFrame(book.vol[rows][:, [leg.strike for leg in legs]]).ffill().to_numpy()
+    vol = pd.DataFrame(book.vol[rows][:, positions]).ffill().to_numpy()
 
     model = np.exp(-rate * years)[:, None] * black.price(
         forward[:, None], strikes, years[:, None], vol, signs
@@ -128,10 +136,16 @@ def run(
 
     deltas = black.delta(forward[:-1, None], strikes, years[:-1, None], vol[:-1], signs)
     to_spot = (np.exp(-rate * years) * forward / spot)[:-1]
-    shares = -(deltas @ quantity) * to_spot * float(hedged)
+    exposure = (deltas @ quantity) * to_spot
+    if tilt is not None:
+        call_deltas = np.where(signs > 0, deltas, deltas + 1)
+        reaction = tilt(book, rows[:-1], positions, call_deltas, years[:-1])
+        vegas = black.vega(forward[:-1, None], strikes, years[:-1, None], vol[:-1])
+        vegas = np.exp(-rate * years)[:-1, None] * vegas
+        exposure += (vegas * reaction) @ quantity / spot[:-1]
+    shares = -exposure * float(hedged)
     if delay:
-        shares = np.r_[np.zeros(delay), shares[:-delay]]
-        shares[:delay] = -(deltas[0] @ quantity) * to_spot[0] * float(hedged)
+        shares = np.r_[np.full(delay, shares[0]), shares[:-delay]]
 
     worth = value @ quantity
     elapsed = -np.diff(years)
@@ -140,23 +154,33 @@ def run(
     gain = np.diff(worth) - worth[:-1] * financing
     gain += shares * (np.diff(spot) + dividends - spot[:-1] * financing)
 
-    half_spread = np.array(
+    sides = [int(leg.sign > 0) for leg in legs]
+    wide = np.stack(
         [
-            (
-                book.ask[int(leg.sign > 0), row, leg.strike]
-                - book.bid[int(leg.sign > 0), row, leg.strike]
-            )
-            / 2
-            for leg in legs
-        ]
+            (book.ask - book.bid)[side, rows, k] / 2
+            for side, k in zip(sides, positions, strict=True)
+        ],
+        axis=1,
     )
-    paid_options = option_cost * np.abs(quantity) @ (half_spread + COMMISSION)
+    half_spread = pd.DataFrame(np.where(wide > 0, wide, np.nan)).ffill().to_numpy()
+    closing = np.abs(quantity) @ (half_spread + COMMISSION).T
+    paid_options = option_cost * closing[0]
     traded = np.abs(np.diff(np.r_[0.0, shares, 0.0]))
     paid_shares = share_cost * traded * spot
     daily = gain - paid_shares[1:]
     daily[0] -= paid_shares[0] + paid_options
 
     sold = quantity < 0
+    margin = {"closing": closing[:-1] + share_cost * np.abs(shares) * spot[:-1]}
+    discount = np.exp(-rate * years)[:-1, None, None]
+    for name, shocks in SHOCKS.items():
+        shocked = forward[:-1, None, None] * (1 + shocks[None, :, None])
+        after = discount * black.price(
+            shocked, strikes, years[:-1, None, None], vol[:-1, None, :], signs
+        )
+        change = (after - model[:-1, None, :]) @ quantity
+        change += shares[:, None] * spot[:-1, None] * shocks
+        margin[name] = np.maximum(-change.min(axis=1), MARGIN_FLOOR * -quantity[sold].sum())
     vegas = np.exp(-rate[0] * years[0]) * black.vega(forward[0], strikes, years[0], vol[0])
     total_vega = float(-vegas[sold] @ quantity[sold])
     return Trade(
@@ -170,4 +194,5 @@ def run(
         option_cost=float(paid_options),
         share_cost=float(paid_shares.sum()),
         daily=pd.Series(daily, index=days[1 : steps + 1]),
+        margin=pd.DataFrame(margin, index=days[:-1]),
     )

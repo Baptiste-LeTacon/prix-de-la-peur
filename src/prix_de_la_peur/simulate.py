@@ -19,8 +19,12 @@ def market(
     drift: float = 0.0,
     half_spread: float = 0.0,
     spot: float = 100.0,
+    link: float = 0.0,
 ) -> tuple[Book, pd.DataFrame]:
-    """One expiry whose options are priced at `sold_vol` while the price moves at `true_vol`."""
+    """One expiry whose options are priced at `sold_vol` while the price moves at `true_vol`.
+
+    With a `link` of -1, the sold volatility gains one point when the price loses 1 %.
+    """
     rng = np.random.default_rng(seed)
     days = pd.bdate_range("2020-01-03", periods=sessions + 1)
     elapsed = np.diff(np.asarray((days - days[0]).days)) / 365
@@ -31,10 +35,11 @@ def market(
     strikes = np.arange(70.0, 131.0)
     years = np.asarray((days[-1] - days).days, dtype=float) / 365
     forward = close * np.exp(rate * years)
+    quoted_vol = (sold_vol + link * np.log(close / spot))[:, None]
     mid = np.stack(
         [
             np.exp(-rate * years)[:, None]
-            * black.price(forward[:, None], strikes, years[:, None], sold_vol, sign)
+            * black.price(forward[:, None], strikes, years[:, None], quoted_vol, sign)
             for sign in (-1.0, 1.0)
         ]
     )

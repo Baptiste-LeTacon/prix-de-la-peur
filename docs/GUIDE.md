@@ -53,8 +53,17 @@ Ils mesurent deux positions différentes. Le gain du straddle varie moins, parce
 exposé aux extrêmes. À moyenne comparable, une série moins bruyante se démontre plus vite.
 
 **Est-ce de l'argent facile ?** Non. Le gain ressemble à celui d'un assureur sans réassurance. À
-dix fois le capital, l'historique donne 23 % par an et une chute de 70 %. Et le dépôt de garantie
-n'est pas compté.
+dix fois le capital, l'historique donne 23 % par an et une chute de 70 %. Avec un vrai dépôt de
+garantie, la croissance tombe à 12 %, ou devient négative chez un courtier strict.
+
+**Comment le courtier calcule-t-il le dépôt ?** Il rejoue la position avec une série de chocs sur
+le cours et demande de pouvoir payer la pire perte. Près de l'échéance, l'exigence peut monter
+même sans krach : la position devient très sensible à un choc autour du strike.
+
+**La fermeture forcée protège-t-elle le vendeur ?** Rarement ici. Le courtier rachète avant
+l'échéance, en payant la fourchette et en laissant la prime restante. À dix fois le capital,
+attendre aurait été préférable dans 84 % des cas. Mais on ne le sait qu'après coup, et le
+courtier, lui, se protège contre le cas restant.
 
 **Pourquoi Newey-West ?** Des mois voisins peuvent se ressembler. L'erreur type habituelle
 suppose qu'ils sont indépendants et serait trop optimiste.
@@ -66,13 +75,22 @@ voir au moins une réussir par hasard. Holm relève l'exigence.
 monte. Un vendeur couvert avec ce delta perd donc encore un peu quand le marché baisse. On le
 voit : son gain a une sensibilité au marché de 0,11, qui explique environ 40 % de la moyenne.
 
+**Comment l'avez-vous corrigé ?** Avec le delta de variance minimale de Hull et White : on ajoute
+au delta de Black l'effet moyen du cours sur la volatilité, appris sur les 36 mois précédents.
+La sensibilité tombe de 0,09 à 0,03 depuis 2009, et le gain de 0,27 à 0,18 % par mois.
+
+**Est-ce une réussite ?** À moitié. Le pari sur la bourse disparaît presque et le gain reste
+significatif. Mais le risque quotidien ne baisse pas, parce que la correction est une moyenne et
+se trompe lors des forts rebonds. Comme la règle fixée d'avance demandait aussi moins de risque,
+je ne dis pas que c'est démontré.
+
 **Les puts sont plus chers en volatilité. Pourquoi ne rapportent-ils pas plus au vendeur ?**
 Parce que les mois de baisse sont aussi plus agités : 20 % de volatilité réalisée au milieu de
 la distribution, contre 12 % les mois de hausse. Une partie du surplus paie un risque réel.
 
 **Que feriez-vous avec plus de moyens ?** Des options sur l'indice lui-même, de source
-professionnelle, une couverture dans la journée, le dépôt de garantie, et un delta qui tient
-compte du lien entre cours et volatilité.
+professionnelle, et une couverture dans la journée. J'étudierais aussi un vendeur qui réduit sa
+position avant que le courtier ne l'y oblige.
 
 ## À savoir faire sans l'ordinateur
 
@@ -85,6 +103,6 @@ compte du lien entre cours et volatilité.
 
 ## Lire le code
 
-Commencez par `hedge.py` (fonction `run`), le cœur du projet, puis `strip.py`, puis le test
+Commencez par `hedge.py` (fonction `run`), le cœur du projet, puis `strip.py`, `tilt.py` et `account.py`, puis le test
 `test_overpriced_options_earn_the_volatility_gap`. Essayez de changer la volatilité vendue dans
 ce test et de deviner le résultat avant de le lancer.

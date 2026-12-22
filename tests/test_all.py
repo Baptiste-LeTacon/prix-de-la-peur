@@ -2,7 +2,18 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from prix_de_la_peur import black, calendars, forecast, hedge, simulate, smile, stats, strip
+from prix_de_la_peur import (
+    account,
+    black,
+    calendars,
+    forecast,
+    hedge,
+    simulate,
+    smile,
+    stats,
+    strip,
+    tilt,
+)
 
 
 def test_put_call_parity_and_implied_vol_round_trip():
@@ -128,3 +139,56 @@ def test_strip_skips_strikes_that_were_not_listed_that_day():
     for table in (book.bid, book.ask, book.mid):
         table[:, 0, [10, 11, 12, 30]] = np.nan
     assert strip.strip_variance(book, 0) == pytest.approx(full, rel=0.02)
+
+
+def test_hedge_covers_volatility_that_follows_the_price():
+    """Only the right reaction removes the leftover risk; a zero reaction changes nothing."""
+
+    def constant(size):
+        return lambda book, rows, positions, deltas, years: np.full(deltas.shape, size)
+
+    risk = {None: 0.0, 0.0: 0.0, -1.0: 0.0}
+    for seed in range(150):
+        book, prices = simulate.market(0.2, 0.2, seed=seed, link=-1.0)
+        legs = hedge.straddle(book, 0)
+        for size in risk:
+            rule = None if size is None else constant(size)
+            trade = hedge.run(book, 0, legs, prices, tilt=rule)
+            risk[size] += float((trade.daily**2).sum())
+    assert risk[0.0] == pytest.approx(risk[None])
+    assert risk[-1.0] < 0.7 * risk[None]
+
+
+def test_smile_slope_reads_a_straight_smile():
+    book, _ = simulate.market(0.2, 0.2, seed=1)
+    book.vol = 0.2 - 0.5 * np.log(book.strikes / 100) * np.ones((len(book.days), 1))
+    found = tilt.smile_slope(book, [0, 3], [30, 35], None, book.years[[0, 3]])
+    assert np.allclose(found, -0.5)
+
+
+def test_margin_is_the_worst_replayed_loss():
+    book, prices = simulate.market(0.2, 0.25, seed=5, rate=0.0)
+    legs = hedge.straddle(book, 0)
+    trade = hedge.run(book, 0, legs, prices, hedged=False)
+    strike, spot, years = book.strikes[legs[0].strike], book.spot[0], book.years[0]
+
+    def worth(level):
+        return sum(black.price(level, strike, years, 0.25, s) for s in (1.0, -1.0))
+
+    expected = max(worth(spot * 0.85), worth(spot * 1.15)) - worth(spot)
+    assert trade.margin["strict"].iloc[0] == pytest.approx(expected, rel=1e-4)
+    assert (trade.margin["minimal"] < trade.margin["strict"]).all()
+
+
+def test_broker_closes_a_position_that_is_too_large():
+    days = pd.bdate_range("2020-01-03", periods=4)
+    table = pd.DataFrame(
+        {"gain": [0, -0.03, -0.01, 0.01], "closing": 0.001, "minimal": 0.05}, index=days
+    )
+    free = account.run([table], 10, None)
+    assert free.capital.iloc[-1] == pytest.approx(1.1)
+    watched = account.run([table], 15, "minimal")
+    assert watched.closed["day"].iloc[0] == days[1]
+    assert watched.capital.iloc[-1] == pytest.approx(1 - 15 * 0.031)
+    assert account.run([table], 30, "minimal").reduced == 1
+    assert len(account.run([table], 5, "minimal").closed) == 0
