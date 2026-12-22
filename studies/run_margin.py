@@ -120,12 +120,20 @@ def two_sided(t: float, n: int) -> float:
     return float(2 * st.t.sf(abs(t), n - 2))
 
 
+def forced_sales(sales: pd.DataFrame) -> dict:
+    """Did the broker's sale cost money, compared with waiting for the expiry?"""
+    if sales.empty:
+        return {}
+    saved = (sales["closed_at"] - sales["if_held"]) * 100
+    return {"mean_effect": float(saved.mean()), "helped": float((saved > 0).mean())}
+
+
 def accounts() -> dict:
     paths = pd.read_csv(RESULTS / "account_SPY.csv.gz", parse_dates=["day", "entry"])
-    result: dict = {}
+    result, sales = {}, []
     for (position, rule), group in paths.groupby(["position", "hedge"]):
         trades = [t.set_index("day") for _, t in group.groupby("entry")]
-        block = {"entry_need": {}, "sizes": [], "closed": []}
+        block = {"entry_need": {}, "sizes": []}
         for name in hedge.SHOCKS:
             need = pd.Series([t[name].iloc[0] for t in trades])
             block["entry_need"][name] = {
@@ -137,12 +145,14 @@ def accounts() -> dict:
             line = {"size": size}
             for name in (None, *hedge.SHOCKS):
                 outcome = account.run(trades, size, name)
-                line[name or "ignored"] = outcome.as_dict()
-                for sale in outcome.closed.to_dict("records"):
-                    sale |= {"entry": str(sale["entry"].date()), "day": str(sale["day"].date())}
-                    block["closed"].append({"size": size, "rule": name} | sale)
+                effect = forced_sales(outcome.closed)
+                line[name or "ignored"] = outcome.as_dict() | effect
+                if effect:
+                    key = {"position": position, "hedge": rule, "size": size, "rule": name}
+                    sales.append(outcome.closed.assign(**key))
             block["sizes"].append(line)
         result[f"{position}_{rule}"] = block
+    pd.concat(sales).to_csv(RESULTS / "forced_sales.csv.gz", index=False, float_format="%.6g")
     return result
 
 

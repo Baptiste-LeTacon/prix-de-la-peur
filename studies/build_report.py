@@ -54,6 +54,20 @@ def fill(template: str, values: dict) -> str:
     return re.sub(r"\[\[([^\]]+)\]\]", replace, template)
 
 
+def daily_paths(name: str) -> list[dict]:
+    """What the broker sees at each close, in thousandths of a % of the amount covered."""
+    paths = pd.read_csv(RESULTS / "account_SPY.csv.gz")
+    paths = paths[(paths["position"] == name) & (paths["hedge"] == "black")]
+    keys = {"g": "gain", "m": "minimal", "s": "strict", "c": "closing"}
+    result = []
+    for _, table in paths.groupby("entry"):
+        inside = table.iloc[1:-1]  # from the day after entry to the day before expiry
+        line = {k: (inside[v] * 1e5).round().astype(int).tolist() for k, v in keys.items()}
+        line["need"] = [round(table[k].iloc[0], 5) for k in ("minimal", "strict")]
+        result.append(line)
+    return result
+
+
 def trade_list(trades: pd.DataFrame, name: str) -> list[dict]:
     chosen = trades[trades["name"] == name]
     gain = (chosen["net"] / chosen["spot"] * 100).round(4)
@@ -65,6 +79,7 @@ def trade_list(trades: pd.DataFrame, name: str) -> list[dict]:
 
 def main() -> None:
     study = json.loads((RESULTS / "study.json").read_text())
+    margin = json.loads((RESULTS / "margin.json").read_text())
     trades = pd.read_csv(RESULTS / "trades_SPY.csv.gz")
     months = pd.read_csv(RESULTS / "months_SPY.csv")
     daily = pd.read_csv(RESULTS / "daily_SPY.csv.gz").set_index("date") * 100
@@ -96,6 +111,7 @@ def main() -> None:
         ],
         "straddle": trade_list(trades, "straddle"),
         "protected": trade_list(trades, "protected"),
+        "paths": {name: daily_paths(name) for name in ("straddle", "protected")},
         "crashes": crashes,
         "fear": [
             {"name": name, "priced": fear[k]["priced"], "happened": fear[k]["happened"]}
@@ -111,7 +127,21 @@ def main() -> None:
     }
     harvest, insured = study["tests"]["harvest"]["value"], study["tests"]["insured"]["value"]
     alpha = study["risk"]["straddle_market_only"]["coefficients"]["alpha"]["value"]
+    better = margin["hedge"]["SPY"]["straddle"]["minimum"]
+    ten = next(x for x in margin["account"]["straddle_black"]["sizes"] if x["size"] == 10)
+    five = next(x for x in margin["account"]["straddle_black"]["sizes"] if x["size"] == 5)
     values = study | {
+        "better": better,
+        "better_holm": margin["holm"],
+        "other": {t: margin["hedge"][t]["straddle"]["minimum"] for t in ("QQQ", "IWM")},
+        "ten_free": ten["ignored"]["yearly_growth"] * 100,
+        "ten_minimal": ten["minimal"]["yearly_growth"] * 100,
+        "ten_forced": ten["minimal"]["forced"],
+        "ten_helped": ten["minimal"]["helped"] * 100,
+        "ten_effect": ten["minimal"]["mean_effect"],
+        "five_free": five["ignored"]["yearly_growth"] * 100,
+        "five_strict": five["strict"]["yearly_growth"] * 100,
+        "five_forced": five["strict"]["forced"],
         "pct_months": float((gain.dropna() > 0).mean() * 100),
         "median_points": float(gain.median()),
         "worst_points": float(-gain.min()),

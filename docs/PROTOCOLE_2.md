@@ -74,4 +74,9 @@ contrôle.
 
 ## Écarts au protocole
 
-Aucun pour l'instant.
+1. **Précision sur l'estimation.** Pour estimer a, b et c, on ne garde que la partie du
+   mouvement de l'option que Black n'explique pas avec la volatilité de la veille. Le passage du
+   temps et la courbure (gamma) sont donc retirés avant la régression. Choisi en écrivant le
+   code, avant tout résultat.
+2. **Conclusion du volet A.** Les tests 2 et 3 passent, le test 1 échoue. La règle demandait les
+   tests 1 et 3 : on ne dit donc pas que l'indépendance du gain à la bourse est démontrée.

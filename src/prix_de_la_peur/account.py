@@ -22,7 +22,7 @@ class Result:
         return {
             "yearly_growth": float(end ** (per_year / len(self.capital)) - 1) if end > 0 else -1.0,
             "drawdown": float((1 - path / np.maximum.accumulate(path)).max()),
-            "worst": float((path[1:] / np.where(path[:-1] > 0, path[:-1], np.nan) - 1).min()),
+            "worst": float(np.nanmin(path[1:] / np.where(path[:-1] > 0, path[:-1], np.nan) - 1)),
             "forced": len(self.closed),
             "reduced": self.reduced,
         }

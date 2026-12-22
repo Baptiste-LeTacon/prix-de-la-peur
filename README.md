@@ -47,14 +47,40 @@ points (*t* = 5,0). On la retrouve aussi sur l'or, le pétrole et les obligation
 *100 € en 2008, en couvrant cinq fois son capital chaque mois, frais compris. Échelle
 logarithmique.*
 
-| Taille | Croissance par an | Pire chute | Risque de perdre la moitié en dix ans |
-|---|---|---|---|
-| 1 fois le capital | 3,0 % | −10 % | 0 % |
-| 5 fois | 13,9 % | −42 % | 3 % |
-| 10 fois | 23,5 % | −70 % | 27 % |
-| 20 fois | ruine | −100 % | 75 % |
+Un courtier exige un dépôt de garantie et ferme la position quand le capital ne le couvre
+plus. Croissance par an, avec le nombre de fermetures forcées sur 213 ventes :
 
-La dernière colonne rebat les mois par blocs, 5 000 fois.
+| Taille | Sans courtier | Pire chute | Exigence minimale | Exigence stricte |
+|---|---|---|---|---|
+| 1 fois le capital | 3,0 % | −10 % | 3,0 % (0) | 3,0 % (0) |
+| 3 fois | 8,7 % | −27 % | 8,7 % (0) | 8,7 % (0) |
+| 5 fois | 13,9 % | −42 % | 13,9 % (0) | 2,7 % (165) |
+| 10 fois | 23,5 % | −70 % | 12,0 % (67) | −3,4 % (211) |
+| 15 fois | 24,5 % | −89 % | −13,7 % (164) | −10,7 % (213) |
+
+L'exigence minimale rejoue des chocs de −8 % à +6 % sur le cours, la stricte de −15 % à +15 %.
+Ce sont les règles affichées par Interactive Brokers et Schwab.
+
+**La fermeture forcée coûte plus qu'elle ne protège.** À dix fois le capital, attendre
+l'échéance aurait été préférable dans 84 % des cas. Le courtier rachète avant les derniers
+jours, quand il reste de la prime à encaisser.
+
+## Une couverture qui corrige le pari caché sur la bourse
+
+La volatilité monte quand la bourse baisse, et la couverture habituelle l'ignore. Le vendeur
+garde donc un pari sur la hausse. Le delta de variance minimale (Hull et White, 2017) apprend ce
+lien sur les 36 mois passés. Un [second protocole](docs/PROTOCOLE_2.md) a été enregistré avant
+les calculs.
+
+| 201 ventes depuis 2009 | Habituelle | Corrigée | *p* après Holm |
+|---|---|---|---|
+| Gain quand la bourse monte de 1 % | +0,09 % | +0,03 % | < 0,001 |
+| Gain moyen par mois, après frais | +0,27 % | +0,18 % | 0,027 |
+| Risque quotidien (somme des carrés) | | −1 % | 0,84 |
+
+Le pari disparaît presque et les deux tiers du gain restent. Mais le risque ne baisse pas,
+alors que notre règle l'exigeait pour conclure : la correction se trompe lors des forts rebonds,
+comme en mars 2020. Et depuis 2017, il ne reste que 0,05 % par mois.
 
 ## Comment ça marche
 
@@ -97,12 +123,11 @@ La dernière colonne rebat les mois par blocs, 5 000 fois.
 - **Des données gratuites.** Les chaînes d'options viennent d'un miroir public du jeu de
   données de Philipp Dubach, dont la source première n'est pas établie. Elles ne sont pas
   recopiées ici.
-- **Pas de dépôt de garantie.** Un courtier peut fermer la position au pire moment. Les
-  tailles élevées seraient donc encore plus dangereuses en vrai.
+- **Un vendeur passif.** Il ne réduit jamais sa position avant que le courtier la ferme. Les
+  exigences sont calculées à volatilité constante ; un vrai courtier peut demander plus en crise.
 - **Pas d'exercice anticipé**, alors que les options sur ETF le permettent.
 - **Peu de krachs.** Tout ce qui concerne les extrêmes repose sur quelques mois.
-- **La couverture dépend du modèle.** Un delta de Black ignore que la volatilité monte quand la
-  bourse baisse, ce qui laisse au vendeur une exposition cachée au marché.
+- **Une couverture par jour**, à la clôture. Un professionnel se couvre aussi dans la journée.
 
 ## Reproduire
 
@@ -110,6 +135,7 @@ La dernière colonne rebat les mois par blocs, 5 000 fois.
 pip install -e ".[dev,figures]"
 pytest
 python studies/run.py            # environ 5 min, télécharge 1,6 Go d'options
+python studies/run_margin.py     # couverture corrigée et dépôt de garantie, 2 min
 python studies/cross_check.py
 python studies/figures.py
 python studies/build_report.py
@@ -123,6 +149,7 @@ refait les statistiques sans télécharger les options.
 | `data.py`, `calendars.py`, `book.py` | lire et ranger les cotations |
 | `black.py`, `smile.py`, `strip.py` | prix, volatilité, probabilités, formule du VIX |
 | `hedge.py` | vendre, couvrir, compter les frais |
+| `tilt.py`, `account.py` | corriger la couverture, simuler le courtier |
 | `forecast.py`, `stats.py` | prévoir la variance, tester |
 | `simulate.py` | marchés artificiels pour contrôler le moteur |
 
@@ -133,6 +160,7 @@ Pour comprendre chaque notion et préparer un entretien : [docs/GUIDE.md](docs/G
 Options : [miroir du jeu de P. Dubach](https://github.com/anahatsingh-ui/options-dataset-hist)
 (licence MIT). Indices du Cboe et cours : Yahoo Finance. Méthode : Carr et Wu (2009), *Variance
 Risk Premiums* ; Bakshi et Kapadia (2003), *Delta-Hedged Gains and the Negative Market
-Volatility Risk Premium* ; Corsi (2009) pour le modèle HAR.
+Volatility Risk Premium* ; Corsi (2009) pour le modèle HAR ;
+Hull et White (2017), *Optimal Delta Hedging for Options*.
 
 Projet d'apprentissage développé avec Claude, pas un conseil d'investissement.
