@@ -47,9 +47,9 @@ def months_chart() -> None:
     ax.bar(months["entry"], gain, width=23, color=np.where(gain > 0, GAIN, LOSS))
     ax.axhline(0, color=INK, lw=1)
     for entry, name, side in (
-        ("2008-09-19", "Octobre 2008", 1),
-        ("2020-02-21", "Mars 2020", -1),
-        ("2025-03-21", "Avril 2025", -1),
+        ("2008-09-19", "October 2008", 1),
+        ("2020-02-21", "March 2020", -1),
+        ("2025-03-21", "April 2025", -1),
     ):
         day = pd.Timestamp(entry)
         low = gain[months["entry"] == day].iloc[0]
@@ -61,8 +61,8 @@ def months_chart() -> None:
             ha="left" if side > 0 else "right",
             fontweight="bold",
         )
-    ax.set_ylabel("points de volatilité")
-    fig.savefig(IMAGES / "mois.png", dpi=170)
+    ax.set_ylabel("volatility points")
+    fig.savefig(IMAGES / "months.png", dpi=170)
 
 
 def wealth_chart(level: int = 5) -> None:
@@ -70,8 +70,8 @@ def wealth_chart(level: int = 5) -> None:
     fig, ax = plt.subplots(figsize=(10, 4), layout="constrained")
     ax.grid(axis="y", color=GRID, lw=0.8)
     for name, label, color in (
-        ("straddle", "sans assurance", LOSS),
-        ("protected", "avec assurance", GAIN),
+        ("straddle", "without insurance", LOSS),
+        ("protected", "with insurance", GAIN),
     ):
         chosen = trades[trades["name"] == name]
         wealth = 100 * (1 + level * chosen["net"] / chosen["spot"]).cumprod()
@@ -80,7 +80,7 @@ def wealth_chart(level: int = 5) -> None:
             f" {label}", (chosen["expiry"].iloc[-1], wealth.iloc[-1]), va="center", color=INK
         )
     ax.set_yscale("log")
-    ax.set_yticks([100, 200, 500, 1000], ["100 €", "200 €", "500 €", "1 000 €"])
+    ax.set_yticks([100, 200, 500, 1000], ["€100", "€200", "€500", "€1,000"])
     ax.minorticks_off()
     ax.set_xlim(right=trades["expiry"].max() + pd.Timedelta(days=900))
     fig.savefig(IMAGES / "capital.png", dpi=170)

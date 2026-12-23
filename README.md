@@ -1,166 +1,163 @@
 # prix-de-la-peur
 
-**Les options annoncent un risque. Celui qui arrive ensuite est-il aussi grand ? Et si la
-peur est payée trop cher, peut-on gagner de l'argent en la vendant ?**
+**Options announce a risk. Is the risk that follows as large? And if fear is overpriced, can
+you make money by selling it?**
+(*Le prix de la peur* is French for "the price of fear".)
 
-Réponse sur 18 ans d'options américaines (29 millions de cotations de SPY, QQQ et IWM, à moins
-de 100 jours de l'échéance, de 2008 à 2025) : **la peur est payée trop cher 85 mois
-sur 100, mais les autres mois coûtent très cher.** Le gain du vendeur survit aux frais. Il ne
-survit pas clairement à l'achat d'une assurance contre le krach : c'est surtout le salaire de
-celui qui porte ce risque.
+The answer from 18 years of US options (29 million quotes on SPY, QQQ and IWM, within 100 days of
+expiry, from 2008 to 2025): **fear is overpriced in 85 months out of 100, but the other months are
+very expensive.** The seller's gain survives costs. It does not clearly survive buying insurance
+against a crash: it is mostly the wage of whoever carries that risk.
 
-![Gain mensuel d'un vendeur de variance](docs/img/mois.png)
+![Monthly gain of a variance seller](docs/img/months.png)
 
-*Chaque barre est un mois : volatilité annoncée par les options moins volatilité réalisée. Le
-mois ordinaire rapporte 4 points. Mars 2020 en coûte 208.*
+*Each bar is one month: volatility announced by the options minus realised volatility. The
+ordinary month earns 4 points. March 2020 costs 208.*
 
-Le [rapport interactif](docs/index.html) (à télécharger puis ouvrir dans un navigateur) permet
-de lire chaque mois et de choisir la taille de la position.
+The [interactive report](docs/index.html) (download it, then open it in a browser) lets you read
+every month and choose the size of the position.
 
-## Les cinq tests
+## The five tests
 
-Le [protocole](docs/PROTOCOLE.md) a été écrit et enregistré avant le premier calcul de gain.
+The [protocol](docs/PROTOCOL.md) was written and committed before the first gain was computed.
 
-| Question | Résultat sur SPY | Intervalle à 95 % | *p* après Holm | Réponse |
+| Question | Result on SPY | 95% interval | *p* after Holm | Answer |
 |---|---|---|---|---|
-| Le gain reste-t-il après les frais ? | +0,25 % par mois | +0,08 à +0,43 | 0,019 | **oui** |
-| Et avec une assurance contre le krach ? | +0,08 % par mois | −0,06 à +0,21 | 0,46 | pas démontré |
-| La volatilité annoncée dépasse-t-elle la réalisée ? | +1,7 point | −0,7 à +3,5 | 0,45 | pas démontré |
-| La baisse coûte-t-elle plus cher que la hausse ? | −0,9 point | −1,6 à −0,2 | 0,16 | pas démontré |
-| Le VIX prévoit-il mieux que les cours passés ? | erreur 0,425 contre 0,429 | | 0,89 | pas démontré |
+| Is the gain still there after costs? | +0.25% per month | +0.08 to +0.43 | 0.019 | **yes** |
+| And with insurance against a crash? | +0.08% per month | −0.06 to +0.21 | 0.46 | not shown |
+| Does announced volatility exceed realised volatility? | +1.7 points | −0.7 to +3.5 | 0.45 | not shown |
+| Does the downside cost more than the upside? | −0.9 points | −1.6 to −0.2 | 0.16 | not shown |
+| Does the VIX forecast better than past prices? | error 0.425 against 0.429 | | 0.89 | not shown |
 
-Les gains sont en % du montant couvert, au-delà du taux sans risque.
+Gains are in % of the amount covered, above the risk-free rate.
 
-**Le « oui » a trois limites.** Le gain baisse : +0,38 % par mois jusqu'en 2016, +0,12 %
-ensuite, ce qui n'est plus significatif seul. Environ 40 % vient du fait que la bourse a monté
-pendant la période. Il se retrouve sur les petites entreprises (IWM, *t* = 3,7), pas sur le
-Nasdaq (QQQ, *t* = 0,5).
+**The "yes" has three limits.** The gain is shrinking: +0.38% per month up to 2016, +0.12%
+afterwards, which is no longer significant on its own. About 40% of it comes from the fact that
+the stock market rose over the period. It is also found on small companies (IWM, *t* = 3.7), but
+not on the Nasdaq (QQQ, *t* = 0.5).
 
-**Pourquoi la troisième question reste ouverte.** Quelques mois pèsent plus que tous les
-autres. Il faut plus de recul : avec le VIX officiel depuis 1990, la prime moyenne est de 2,9
-points (*t* = 5,0). On la retrouve aussi sur l'or, le pétrole et les obligations.
+**Why the third question stays open.** A few months weigh more than all the others. More history
+is needed: with the official VIX since 1990, the average premium is 2.9 points (*t* = 5.0). It is
+also found on gold, oil and bonds.
 
-## Ce que coûte une position trop grande
+## What an oversized position costs
 
-![Capital d'un vendeur de peur, avec et sans assurance](docs/img/capital.png)
+![Capital of a seller of fear, with and without insurance](docs/img/capital.png)
 
-*100 € en 2008, en couvrant cinq fois son capital chaque mois, frais compris. Échelle
-logarithmique.*
+*€100 in 2008, covering five times the capital every month, costs included. Logarithmic scale.*
 
-Un courtier exige un dépôt de garantie et ferme la position quand le capital ne le couvre
-plus. Croissance par an, avec le nombre de fermetures forcées sur 213 ventes :
+A broker requires a margin deposit and closes the position when the capital no longer covers it.
+Yearly growth, with the number of forced closures out of 213 sales in brackets:
 
-| Taille | Sans courtier | Pire chute | Exigence minimale | Exigence stricte |
+| Size | No broker | Worst fall | Minimal requirement | Strict requirement |
 |---|---|---|---|---|
-| 1 fois le capital | 3,0 % | −10 % | 3,0 % (0) | 3,0 % (0) |
-| 3 fois | 8,7 % | −27 % | 8,7 % (0) | 8,7 % (0) |
-| 5 fois | 13,9 % | −42 % | 13,9 % (0) | 2,7 % (165) |
-| 10 fois | 23,5 % | −70 % | 12,0 % (67) | −3,4 % (211) |
-| 15 fois | 24,5 % | −89 % | −13,7 % (164) | −10,7 % (213) |
+| 1 times the capital | 3.0% | −10% | 3.0% (0) | 3.0% (0) |
+| 3 times | 8.7% | −27% | 8.7% (0) | 8.7% (0) |
+| 5 times | 13.9% | −42% | 13.9% (0) | 2.7% (165) |
+| 10 times | 23.5% | −70% | 12.0% (67) | −3.4% (211) |
+| 15 times | 24.5% | −89% | −13.7% (164) | −10.7% (213) |
 
-L'exigence minimale rejoue des chocs de −8 % à +6 % sur le cours, la stricte de −15 % à +15 %.
-Ce sont les règles affichées par Interactive Brokers et Schwab.
+The minimal requirement replays shocks of −8% to +6% on the price, the strict one −15% to +15%.
+These are the rules published by Interactive Brokers and Schwab.
 
-**La fermeture forcée coûte plus qu'elle ne protège.** À dix fois le capital, attendre
-l'échéance aurait été préférable dans 84 % des cas. Le courtier rachète avant les derniers
-jours, quand il reste de la prime à encaisser.
+**Forced closure costs more than it protects.** At ten times the capital, waiting for expiry would
+have been better in 84% of cases. The broker buys back before the last days, when there is still
+premium left to collect.
 
-## Une couverture qui corrige le pari caché sur la bourse
+## A hedge that corrects the hidden bet on the stock market
 
-La volatilité monte quand la bourse baisse, et la couverture habituelle l'ignore. Le vendeur
-garde donc un pari sur la hausse. Le delta de variance minimale (Hull et White, 2017) apprend ce
-lien sur les 36 mois passés. Un [second protocole](docs/PROTOCOLE_2.md) a été enregistré avant
-les calculs.
+Volatility rises when the stock market falls, and the usual hedge ignores this. The seller is
+therefore left with a bet on rising prices. The minimum variance delta (Hull and White, 2017)
+learns this link from the previous 36 months. A [second protocol](docs/PROTOCOL_2.md) was committed
+before the calculations.
 
-| 201 ventes depuis 2009 | Habituelle | Corrigée | *p* après Holm |
+| 201 sales since 2009 | Usual | Corrected | *p* after Holm |
 |---|---|---|---|
-| Gain quand la bourse monte de 1 % | +0,09 % | +0,03 % | < 0,001 |
-| Gain moyen par mois, après frais | +0,27 % | +0,18 % | 0,027 |
-| Risque quotidien (somme des carrés) | | −1 % | 0,84 |
+| Gain when the stock market rises by 1% | +0.09% | +0.03% | < 0.001 |
+| Mean gain per month, after costs | +0.27% | +0.18% | 0.027 |
+| Daily risk (sum of squares) | | −1% | 0.84 |
 
-Le pari disparaît presque et les deux tiers du gain restent. Mais le risque ne baisse pas,
-alors que notre règle l'exigeait pour conclure : la correction se trompe lors des forts rebonds,
-comme en mars 2020. Et depuis 2017, il ne reste que 0,05 % par mois.
+The bet almost disappears and two thirds of the gain remain. But the risk does not fall, although
+our rule required it before drawing a conclusion: the correction goes wrong during strong rebounds,
+as in March 2020. And since 2017, only 0.05% per month is left.
 
-## Comment ça marche
+## How it works
 
-1. **Lire les prix.** Le cours à terme vient de la parité call-put. La volatilité implicite et
-   le delta sont recalculés avec le modèle de Black.
-2. **Mesurer le risque annoncé.** La formule du VIX, appliquée à toute la bande d'options
-   jusqu'à l'échéance, puis comparée à la volatilité réalisée jusqu'à cette même échéance.
-3. **Vendre et se couvrir.** Chaque mois, vente d'un call et d'un put au prix d'achat affiché,
-   couverture en actions à chaque clôture, dividendes, financement, commissions.
-4. **Tester.** Une opération par mois sans chevauchement, erreurs de Newey-West, bootstrap par
-   blocs, correction de Holm sur les cinq tests.
+1. **Read the prices.** The forward price comes from put-call parity. Implied volatility and delta
+   are recomputed with the Black model.
+2. **Measure the announced risk.** The VIX formula, applied to the whole strip of options up to
+   expiry, then compared with the volatility realised up to that same expiry.
+3. **Sell and hedge.** Each month, sell a call and a put at the quoted bid, hedge with shares at
+   every close, with dividends, financing and commissions.
+4. **Test.** One trade per month with no overlap, Newey-West errors, block bootstrap, Holm
+   correction over the five tests.
 
-## Pourquoi croire ces chiffres
+## Why trust these numbers
 
-- **Le VIX recalculé** depuis nos options est corrélé à 0,997 avec le VIX officiel, sur 4 512
-  jours, avec un écart médian de 0,3 point. Ce contrôle a révélé une erreur de code qui
-  effaçait 20 points les jours de krach.
-- **Des marchés simulés** où la réponse est connue : gain nul quand la volatilité est vendue au
-  juste prix, 5 points quand elle est vendue 5 points trop cher.
-- **Un second calcul** (`studies/cross_check.py`), sans le moteur du projet, donne les mêmes
-  gains mensuels à 0,98 de corrélation. Les deltas livrés avec les données, eux, sont faux
-  certains mois de 2009.
+- **The VIX recomputed** from our options has a 0.997 correlation with the official VIX over 4,512
+  days, with a median gap of 0.3 points. This check revealed a coding error that wiped out 20
+  points on crash days.
+- **Simulated markets** where the answer is known: no gain when volatility is sold at its fair
+  price, 5 points when it is sold 5 points too high.
+- **A second calculation** (`studies/cross_check.py`), without the project's engine, gives the same
+  monthly gains with a 0.98 correlation. The deltas supplied with the data, on the other hand, are
+  wrong in some months of 2009.
 
-## Analyses secondaires
+## Secondary analyses
 
-- **Choisir ses mois aide peu.** Vendre seulement quand le VIX dépasse la prévision du modèle
-  garde 183 mois sur 213 et réduit la pire chute de 9,9 à 7,2 points, mais l'écart entre mois
-  gardés et mois évités n'est pas net. Attendre que le VIX repasse sous le VIX à trois mois fait
-  manquer les mois les mieux payés, juste après un krach.
-- **Une semaine ne suffit pas à payer les frais.** À sept jours, le gain est de 0,07 % avant
-  frais et de 0,03 % après, non significatif.
-- **Probabilité de chute.** Les options font payer une chute de plus de 10 % comme si elle
-  arrivait 4,8 % du temps. Elle est arrivée 6 fois sur 214, soit 2,8 %. L'écart n'est pas
-  prouvé (*t* = 1,8).
-- **Robustesse.** Le gain principal reste significatif avec des frais doublés, une couverture un
-  jour plus tard ou une vente chaque vendredi.
+- **Picking your months helps little.** Selling only when the VIX exceeds the model's forecast keeps
+  183 months out of 213 and reduces the worst fall from 9.9 to 7.2 points, but the difference
+  between months kept and months avoided is not clear. Waiting for the VIX to drop back below the
+  three-month VIX misses the best-paid months, just after a crash.
+- **One week is not enough to pay the costs.** At seven days, the gain is 0.07% before costs and
+  0.03% after, not significant.
+- **Probability of a fall.** Options price a fall of more than 10% as if it happened 4.8% of the
+  time. It happened 6 times out of 214, or 2.8%. The gap is not proven (*t* = 1.8).
+- **Robustness.** The main gain stays significant with doubled costs, a hedge made one day later or
+  a sale every Friday.
 
-## Limites
+## Limits
 
-- **Des données gratuites.** Les chaînes d'options viennent d'un miroir public du jeu de
-  données de Philipp Dubach, dont la source première n'est pas établie. Elles ne sont pas
-  recopiées ici.
-- **Un vendeur passif.** Il ne réduit jamais sa position avant que le courtier la ferme. Les
-  exigences sont calculées à volatilité constante ; un vrai courtier peut demander plus en crise.
-- **Pas d'exercice anticipé**, alors que les options sur ETF le permettent.
-- **Peu de krachs.** Tout ce qui concerne les extrêmes repose sur quelques mois.
-- **Une couverture par jour**, à la clôture. Un professionnel se couvre aussi dans la journée.
+- **Free data.** The option chains come from a public mirror of Philipp Dubach's dataset, whose
+  primary source is not established. They are not copied here.
+- **A passive seller.** It never reduces its position before the broker closes it. Requirements are
+  computed at constant volatility; a real broker may ask for more in a crisis.
+- **No early exercise**, although ETF options allow it.
+- **Few crashes.** Everything about the extremes rests on a few months.
+- **One hedge per day**, at the close. A professional also hedges during the day.
 
-## Reproduire
+## Reproduce
 
 ```bash
 pip install -e ".[dev,figures]"
 pytest
-python studies/run.py            # environ 5 min, télécharge 1,6 Go d'options
-python studies/run_margin.py     # couverture corrigée et dépôt de garantie, 2 min
+python studies/run.py            # about 5 min, downloads 1.6 GB of options
+python studies/run_margin.py     # corrected hedge and margin deposit, 2 min
 python studies/cross_check.py
 python studies/figures.py
 python studies/build_report.py
 ```
 
-Les opérations mois par mois sont dans `studies/results/` : `python studies/run.py --summary`
-refait les statistiques sans télécharger les options.
+The month-by-month trades are in `studies/results/`: `python studies/run.py --summary` recomputes
+the statistics without downloading the options.
 
-| Fichier | Rôle |
+| File | Role |
 |---|---|
-| `data.py`, `calendars.py`, `book.py` | lire et ranger les cotations |
-| `black.py`, `smile.py`, `strip.py` | prix, volatilité, probabilités, formule du VIX |
-| `hedge.py` | vendre, couvrir, compter les frais |
-| `tilt.py`, `account.py` | corriger la couverture, simuler le courtier |
-| `forecast.py`, `stats.py` | prévoir la variance, tester |
-| `simulate.py` | marchés artificiels pour contrôler le moteur |
+| `data.py`, `calendars.py`, `book.py` | read and organise the quotes |
+| `black.py`, `smile.py`, `strip.py` | prices, volatility, probabilities, VIX formula |
+| `hedge.py` | sell, hedge, count the costs |
+| `tilt.py`, `account.py` | correct the hedge, simulate the broker |
+| `forecast.py`, `stats.py` | forecast variance, test |
+| `simulate.py` | artificial markets to check the engine |
 
-Pour comprendre chaque notion et préparer un entretien : [docs/GUIDE.md](docs/GUIDE.md).
+To understand each concept and prepare for an interview: [docs/GUIDE.md](docs/GUIDE.md).
 
 ## Sources
 
-Options : [miroir du jeu de P. Dubach](https://github.com/anahatsingh-ui/options-dataset-hist)
-(licence MIT). Indices du Cboe et cours : Yahoo Finance. Méthode : Carr et Wu (2009), *Variance
-Risk Premiums* ; Bakshi et Kapadia (2003), *Delta-Hedged Gains and the Negative Market
-Volatility Risk Premium* ; Corsi (2009) pour le modèle HAR ;
-Hull et White (2017), *Optimal Delta Hedging for Options*.
+Options: [mirror of P. Dubach's dataset](https://github.com/anahatsingh-ui/options-dataset-hist)
+(MIT licence). Cboe indices and prices: Yahoo Finance. Method: Carr and Wu (2009), *Variance Risk
+Premiums*; Bakshi and Kapadia (2003), *Delta-Hedged Gains and the Negative Market Volatility Risk
+Premium*; Corsi (2009) for the HAR model; Hull and White (2017), *Optimal Delta Hedging for
+Options*.
 
-Projet d'apprentissage développé avec Claude, pas un conseil d'investissement.
+A learning project developed with Claude, not investment advice.
