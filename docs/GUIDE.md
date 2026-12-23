@@ -1,108 +1,107 @@
-# Comprendre et défendre le projet
+# Understanding and defending the project
 
-## En une minute
+## In one minute
 
-> « Une option est une assurance. J'ai voulu savoir si cette assurance est vendue trop cher, et
-> qui en profite. Sur 18 ans d'options S&P 500, la volatilité annoncée dépasse la volatilité
-> réalisée 85 mois sur 100. Un vendeur couvert chaque jour gagne 0,25 % du montant couvert par
-> mois après frais. Mais s'il s'assure lui-même contre un krach, il reste moins
-> d'un tiers du gain, et ce reste n'est plus significatif. J'en conclus que la prime paie surtout le risque
-> de krach. »
+> "An option is an insurance policy. I wanted to know whether that insurance is sold too dear, and
+> who benefits. Over 18 years of S&P 500 options, announced volatility exceeds realised volatility
+> in 85 months out of 100. A seller who hedges every day earns 0.25% of the amount covered per
+> month after costs. But if they insure themselves against a crash, less than a third of the gain is
+> left, and what remains is no longer significant. My conclusion is that the premium mostly pays
+> for crash risk."
 
-## Les notions, dans l'ordre
+## The concepts, in order
 
-**Volatilité.** L'ampleur typique des mouvements, ramenée à un an. Pour passer à un jour, on
-divise par √252, soit environ 16 : une volatilité de 20 % donne des journées d'environ 1,3 %.
+**Volatility.** The typical size of price moves, expressed per year. To convert to one day, divide
+by √252, about 16: a volatility of 20% gives days of about 1.3%.
 
-**Volatilité implicite.** Le prix d'une option dépend du cours, du strike, de la durée, du taux
-et de la volatilité. Seule la volatilité ne s'observe pas. On cherche donc celle qui redonne le
-prix du marché. C'est une façon d'exprimer un prix, pas une prévision pure.
+**Implied volatility.** The price of an option depends on the spot price, the strike, the time left,
+the interest rate and volatility. Only volatility cannot be observed. So we look for the one that
+gives back the market price. It is a way of expressing a price, not a pure forecast.
 
-**Volatilité réalisée.** Celle qui est arrivée : racine de la somme des rendements quotidiens au
-carré, ramenée à un an.
+**Realised volatility.** The one that happened: square root of the sum of squared daily returns,
+expressed per year.
 
-**Prime de volatilité.** Implicite moins réalisée. On la mesure en variance, car c'est la
-variance qu'on peut reproduire avec un portefeuille d'options, puis on divise par deux fois la
-volatilité implicite pour revenir à des points de volatilité.
+**Volatility premium.** Implied minus realised. It is measured in variance, because variance is what
+a portfolio of options can replicate, then divided by twice the implied volatility to get back to
+volatility points.
 
-**Le VIX.** Il ne vient pas d'une seule option mais de toute la bande de strikes, pondérés par
-1/K². Cette pondération donne un portefeuille dont le gain dépend de la variance et presque pas
-du niveau du cours.
+**The VIX.** It does not come from a single option but from the whole strip of strikes, weighted by
+1/K². This weighting gives a portfolio whose gain depends on variance and hardly at all on the price
+level.
 
-**Delta et couverture.** Le delta dit de combien l'option bouge quand l'action bouge de 1 $. En
-détenant l'inverse en actions, le vendeur efface l'effet de la direction. Il reste un pari sur
-l'ampleur des mouvements.
+**Delta and hedging.** Delta says how much the option moves when the share moves by $1. By holding
+the opposite in shares, the seller cancels the effect of direction. What is left is a bet on the
+size of the moves.
 
-**D'où vient le gain.** Pour une option vendue et couverte, le gain d'une journée vaut environ
-½ Γ S² (σ² Δt − r²). Le premier terme est le loyer encaissé, le second le coût du mouvement du
-jour. Le gamma Γ est maximal près du strike : une fois le cours loin, l'option ne réagit plus.
+**Where the gain comes from.** For an option sold and hedged, one day's gain is about
+½ Γ S² (σ² Δt − r²). The first term is the rent collected, the second the cost of the day's move.
+Gamma Γ is highest near the strike: once the price is far away, the option no longer reacts.
 
-**Probabilité risque-neutre.** La pente du prix du put selon le strike donne la probabilité de
-finir sous ce strike, telle que le marché la paie. Elle est gonflée par l'aversion au risque.
+**Risk-neutral probability.** The slope of the put price across strikes gives the probability of
+ending below that strike, as the market pays for it. It is inflated by risk aversion.
 
-## Questions probables en entretien
+## Likely interview questions
 
-**Mars 2020 coûte 208 points au vendeur de variance, mais seulement 3,3 % au vendeur du
-straddle. Pourquoi ?** Le straddle perd son gamma quand le cours s'éloigne du strike : après la
-chute, il ne réagit presque plus aux mouvements. La variance, elle, additionne tous les
-mouvements, où que soit le cours. C'est aussi pourquoi le pire mois du straddle est avril 2025 :
-la chute y est arrivée près du strike, en quelques séances.
+**March 2020 costs the variance seller 208 points, but the straddle seller only 3.3%. Why?** The
+straddle loses its gamma when the price moves away from the strike: after the fall, it hardly reacts
+to moves any more. Variance adds up every move, wherever the price is. That is also why the
+straddle's worst month is April 2025: the fall happened near the strike, within a few sessions.
 
-**Le test 1 dit « pas démontré » et le test 2 dit « oui ». N'est-ce pas contradictoire ?** Non.
-Ils mesurent deux positions différentes. Le gain du straddle varie moins, parce qu'il est moins
-exposé aux extrêmes. À moyenne comparable, une série moins bruyante se démontre plus vite.
+**Test 1 says "not shown" and test 2 says "yes". Is that not a contradiction?** No. They measure two
+different positions. The straddle's gain varies less, because it is less exposed to extremes. For a
+comparable mean, a less noisy series takes less time to prove.
 
-**Est-ce de l'argent facile ?** Non. Le gain ressemble à celui d'un assureur sans réassurance. À
-dix fois le capital, l'historique donne 23 % par an et une chute de 70 %. Avec un vrai dépôt de
-garantie, la croissance tombe à 12 %, ou devient négative chez un courtier strict.
+**Is it easy money?** No. The gain looks like that of an insurer without reinsurance. At ten times
+the capital, history gives 23% a year and a 70% fall. With a real margin deposit, growth drops to
+12%, or turns negative with a strict broker.
 
-**Comment le courtier calcule-t-il le dépôt ?** Il rejoue la position avec une série de chocs sur
-le cours et demande de pouvoir payer la pire perte. Près de l'échéance, l'exigence peut monter
-même sans krach : la position devient très sensible à un choc autour du strike.
+**How does the broker compute the margin deposit?** It replays the position under a series of price
+shocks and requires enough capital to pay for the worst loss. Near expiry, the requirement can rise
+even without a crash: the position becomes very sensitive to a shock around the strike.
 
-**La fermeture forcée protège-t-elle le vendeur ?** Rarement ici. Le courtier rachète avant
-l'échéance, en payant la fourchette et en laissant la prime restante. À dix fois le capital,
-attendre aurait été préférable dans 84 % des cas. Mais on ne le sait qu'après coup, et le
-courtier, lui, se protège contre le cas restant.
+**Does forced closure protect the seller?** Rarely here. The broker buys back before expiry, paying
+the spread and giving up the remaining premium. At ten times the capital, waiting would have been
+better in 84% of cases. But that is only known afterwards, and the broker is protecting itself
+against the remaining cases.
 
-**Pourquoi Newey-West ?** Des mois voisins peuvent se ressembler. L'erreur type habituelle
-suppose qu'ils sont indépendants et serait trop optimiste.
+**Why Newey-West?** Neighbouring months can look alike. The usual standard error assumes they are
+independent and would be too optimistic.
 
-**Pourquoi Holm ?** En posant cinq questions au seuil de 5 %, on a environ 23 % de chances d'en
-voir au moins une réussir par hasard. Holm relève l'exigence.
+**Why Holm?** When five questions are asked at the 5% level, there is about a 23% chance of seeing at
+least one succeed by luck. Holm raises the bar.
 
-**Pourquoi le delta de Black n'est-il pas parfait ?** Quand la bourse baisse, la volatilité
-monte. Un vendeur couvert avec ce delta perd donc encore un peu quand le marché baisse. On le
-voit : son gain a une sensibilité au marché de 0,11, qui explique environ 40 % de la moyenne.
+**Why is the Black delta not perfect?** When the stock market falls, volatility rises. A seller
+hedged with this delta therefore still loses a little when the market falls. It shows: the gain has a
+market sensitivity of 0.11, which explains about 40% of the mean.
 
-**Comment l'avez-vous corrigé ?** Avec le delta de variance minimale de Hull et White : on ajoute
-au delta de Black l'effet moyen du cours sur la volatilité, appris sur les 36 mois précédents.
-La sensibilité tombe de 0,09 à 0,03 depuis 2009, et le gain de 0,27 à 0,18 % par mois.
+**How did you correct it?** With Hull and White's minimum variance delta: the average effect of the
+price on volatility, learned from the previous 36 months, is added to the Black delta. The
+sensitivity falls from 0.09 to 0.03 since 2009, and the gain from 0.27 to 0.18% per month.
 
-**Est-ce une réussite ?** À moitié. Le pari sur la bourse disparaît presque et le gain reste
-significatif. Mais le risque quotidien ne baisse pas, parce que la correction est une moyenne et
-se trompe lors des forts rebonds. Comme la règle fixée d'avance demandait aussi moins de risque,
-je ne dis pas que c'est démontré.
+**Is it a success?** Half of one. The bet on the stock market almost disappears and the gain stays
+significant. But daily risk does not fall, because the correction is an average and goes wrong during
+strong rebounds. Since the rule set in advance also required less risk, I do not claim that it is
+shown.
 
-**Les puts sont plus chers en volatilité. Pourquoi ne rapportent-ils pas plus au vendeur ?**
-Parce que les mois de baisse sont aussi plus agités : 20 % de volatilité réalisée au milieu de
-la distribution, contre 12 % les mois de hausse. Une partie du surplus paie un risque réel.
+**Puts are more expensive in volatility terms. Why do they not earn the seller more?** Because falling
+months are also more turbulent: 20% realised volatility in the middle of the distribution, against
+12% in rising months. Part of the extra price pays for a real risk.
 
-**Que feriez-vous avec plus de moyens ?** Des options sur l'indice lui-même, de source
-professionnelle, et une couverture dans la journée. J'étudierais aussi un vendeur qui réduit sa
-position avant que le courtier ne l'y oblige.
+**What would you do with more resources?** Options on the index itself, from a professional source,
+and hedging during the day. I would also study a seller who cuts the position before the broker
+forces them to.
 
-## À savoir faire sans l'ordinateur
+## Things to be able to do without a computer
 
-1. VIX à 32 : quel mouvement quotidien typique ? *(32 / 16 = 2 %)*
-2. Un straddle à un mois vaut environ 0,8 × S × σ × √T. Avec S = 500, σ = 20 %, T = 1/12 :
-   *(0,8 × 500 × 0,20 × 0,289 ≈ 23 $)*
-3. Implicite 20 %, réalisée 25 % : gain du vendeur de variance ?
-   *((0,04 − 0,0625) / 0,40 = −5,6 points, plus que l'écart de 5, car la variance est convexe)*
-4. Pourquoi le vendeur gagne-t-il souvent et perd-il beaucoup ? Dessinez le graphique du README.
+1. VIX at 32: what is the typical daily move? *(32 / 16 = 2%)*
+2. A one-month straddle is worth about 0.8 × S × σ × √T. With S = 500, σ = 20%, T = 1/12:
+   *(0.8 × 500 × 0.20 × 0.289 ≈ $23)*
+3. Implied 20%, realised 25%: what is the variance seller's gain?
+   *((0.04 − 0.0625) / 0.40 = −5.6 points, more than the gap of 5, because variance is convex)*
+4. Why does the seller win often and lose a lot? Draw the chart from the README.
 
-## Lire le code
+## Reading the code
 
-Commencez par `hedge.py` (fonction `run`), le cœur du projet, puis `strip.py`, `tilt.py` et `account.py`, puis le test
-`test_overpriced_options_earn_the_volatility_gap`. Essayez de changer la volatilité vendue dans
-ce test et de deviner le résultat avant de le lancer.
+Start with `hedge.py` (function `run`), the heart of the project, then `strip.py`, `tilt.py` and
+`account.py`, then the test `test_overpriced_options_earn_the_volatility_gap`. Try changing the
+volatility sold in that test and guessing the result before running it.
