@@ -213,6 +213,14 @@ def halves(x: pd.Series) -> dict:
     }
 
 
+def change(parts: dict) -> dict:
+    """Second half minus first half, treated as independent samples."""
+    before, after = parts["2008-2016"], parts["2017-2025"]
+    error = float(np.hypot(before["error"], after["error"]))
+    value = after["value"] - before["value"]
+    return {"value": value, "error": error, "t": value / error}
+
+
 def shape(x: pd.Series, per_year: float = 12) -> dict:
     """Risk of a series of trade gains, in the unit of the series."""
     curve = x.cumsum()
@@ -340,6 +348,7 @@ def summary() -> None:
         estimate = stats.mean(x)
         p_values[name] = estimate.p
         out["tests"][name] = estimate.as_dict() | {"halves": halves(x)}
+        out["tests"][name]["change"] = change(out["tests"][name]["halves"])
     for name, p in stats.holm(p_values).items():
         test = out["tests"][name]
         test["holm"] = p
