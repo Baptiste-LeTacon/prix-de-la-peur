@@ -1,4 +1,4 @@
-"""Run the whole study described in docs/PROTOCOLE.md and save tables in studies/results.
+"""Run the whole study described in docs/PROTOCOL.md and save tables in studies/results.
 
 python studies/run.py            every ticker, a few minutes
 python studies/run.py SPY        only the option trades of one ticker (parallel runs)
@@ -29,9 +29,9 @@ ELSEWHERE = {
     "S&P 500": ("^VIX", "^GSPC"),
     "Nasdaq 100": ("^VXN", "^NDX"),
     "Dow Jones": ("^VXD", "^DJI"),
-    "Or": ("^GVZ", "GLD"),
-    "Pétrole": ("^OVX", "USO"),
-    "Obligations 20 ans": ("^VXTLT", "TLT"),
+    "Gold": ("^GVZ", "GLD"),
+    "Oil": ("^OVX", "USO"),
+    "20-year bonds": ("^VXTLT", "TLT"),
     "Apple": ("^VXAPL", "AAPL"),
     "Amazon": ("^VXAZN", "AMZN"),
     "Alphabet": ("^VXGOG", "GOOGL"),

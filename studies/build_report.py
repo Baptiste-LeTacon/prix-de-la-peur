@@ -16,31 +16,31 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "studies" / "results"
 CRASHES = {
-    "2008-09-19": "Septembre et octobre 2008",
-    "2020-02-21": "Février et mars 2020",
-    "2025-03-21": "Mars et avril 2025",
+    "2008-09-19": "September and October 2008",
+    "2020-02-21": "February and March 2020",
+    "2025-03-21": "March and April 2025",
 }
 FALLS = {
-    0.98: "Plus de 2 %",
-    0.95: "Plus de 5 %",
-    0.90: "Plus de 10 %",
-    0.85: "Plus de 15 %",
+    0.98: "More than 2%",
+    0.95: "More than 5%",
+    0.90: "More than 10%",
+    0.85: "More than 15%",
 }
 RULES = {
-    "main": "Règle du protocole",
-    "at mid prices": "Sans aucuns frais",
-    "costs doubled": "Frais doublés",
-    "hedged one day late": "Couverture faite un jour plus tard",
-    "never hedged": "Sans jamais se couvrir",
-    "entry every Friday": "Une vente chaque vendredi",
-    "without Oct 2008 and Mar 2020": "Sans octobre 2008 ni mars 2020",
+    "main": "Protocol rule",
+    "at mid prices": "No costs at all",
+    "costs doubled": "Costs doubled",
+    "hedged one day late": "Hedged one day late",
+    "never hedged": "Never hedged",
+    "entry every Friday": "One sale every Friday",
+    "without Oct 2008 and Mar 2020": "Without October 2008 and March 2020",
 }
 
 
-def french(value: float, form: str) -> str:
+def number(value: float, form: str) -> str:
     decimals = int(form.rstrip("+") or 0)
     text = f"{value:+.{decimals}f}" if form.endswith("+") else f"{value:.{decimals}f}"
-    return text.replace(".", ",").replace("-", "−")
+    return text.replace("-", "−")
 
 
 def fill(template: str, values: dict) -> str:
@@ -49,7 +49,7 @@ def fill(template: str, values: dict) -> str:
         value = values
         for key in path.split("."):
             value = value[key]
-        return french(value, form or "0")
+        return number(value, form or "0")
 
     return re.sub(r"\[\[([^\]]+)\]\]", replace, template)
 

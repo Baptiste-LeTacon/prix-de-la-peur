@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Le prix de la peur</title>
-<meta name="claude:search" content="Rapport interactif en français sur la prime de volatilité : le risque annoncé par les options comparé au risque réel, de 2008 à 2025. On y suit chaque mois, on règle la taille d'une position de vendeur d'options, on choisit les exigences du courtier et on voit la pire perte et les fermetures forcées. Style de page de journal financier, fond rose pâle, graphiques bleu canard et bordeaux. Aussi : variance risk premium, VIX, short volatility.">
+<title>The price of fear</title>
+<meta name="claude:search" content="Interactive report on the volatility premium: the risk announced by options compared with the actual risk, from 2008 to 2025. Follow every month, set the size of an option seller's position, choose the broker's requirements and see the worst loss and the forced closures. Financial newspaper style, pale pink background, teal and burgundy charts. Also: variance risk premium, VIX, short volatility.">
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffe9e1,#1c1512);--deep:light-dark(#fbd7ca,#2a1f1a);--ink:light-dark(#1a1817,#f8ece6);--soft:light-dark(#5f514b,#c3aea5);--line:light-dark(#e3bfb2,#4a3830);--up:light-dark(#0d7680,#3fb3bd);--down:light-dark(#990f3d,#f0668c)}
@@ -32,81 +32,81 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
 @media(max-width:640px){.test{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
 <header>
-<h1>La peur se paie trop cher [[pct_months]] mois sur 100. Les autres mois présentent l'addition.</h1>
-<p class="lead">Chaque mois de 2008 à 2025, les options sur l'indice américain S&amp;P 500 annoncent un risque. Voici ce qu'aurait gagné ou perdu quelqu'un qui le vend, face au risque qui est vraiment arrivé.</p>
-<div class="key"><span><i style="background:var(--up)"></i>risque annoncé trop élevé : le vendeur gagne</span><span><i style="background:var(--down)"></i>risque sous-estimé : le vendeur perd</span></div>
-<svg id="months" height="400" role="img" aria-label="Gain mensuel d'un vendeur de variance, en points de volatilité, de 2008 à 2025"></svg>
-<p class="read" id="monthsRead" aria-live="polite">Touchez ou survolez un mois pour le lire.</p>
-<p class="note">Unité : point de volatilité. Un gain de 4 veut dire que les options annonçaient environ 4 points de volatilité de trop.</p>
+<h1>Fear is overpriced in [[pct_months]] months out of 100. The other months send the bill.</h1>
+<p class="lead">Every month from 2008 to 2025, options on the US S&amp;P 500 index announce a risk. Here is what someone selling it would have gained or lost, given the risk that actually followed.</p>
+<div class="key"><span><i style="background:var(--up)"></i>announced risk too high: the seller gains</span><span><i style="background:var(--down)"></i>risk underestimated: the seller loses</span></div>
+<svg id="months" height="400" role="img" aria-label="Monthly gain of a variance seller, in volatility points, from 2008 to 2025"></svg>
+<p class="read" id="monthsRead" aria-live="polite">Tap or hover over a month to read it.</p>
+<p class="note">Unit: volatility point. A gain of 4 means that the options announced about 4 volatility points too many.</p>
 </header>
-<nav class="deep" aria-label="Sections"><a href="#idee">L'idée</a><a href="#tests">Les cinq questions</a><a href="#couverture">Mieux se couvrir</a><a href="#levier">Vendre la peur</a><a href="#krachs">Les krachs</a><a href="#chute">Le prix d'une chute</a><a href="#ailleurs">Ailleurs</a><a href="#controle">Peut-on y croire ?</a></nav>
+<nav class="deep" aria-label="Sections"><a href="#idea">The idea</a><a href="#tests">The five questions</a><a href="#hedging">Hedging better</a><a href="#leverage">Selling fear</a><a href="#crashes">The crashes</a><a href="#falls">The price of a fall</a><a href="#elsewhere">Elsewhere</a><a href="#checks">Can it be trusted?</a></nav>
 
-<section id="idee"><h2>Une option est une assurance, et son prix cache une prévision</h2>
-<div class="grid"><div><p>Un assureur auto demande plus que le coût moyen des accidents. Le surplus paie le risque qu'il porte. Les options fonctionnent de la même façon : celui qui a peur d'une chute en achète, celui qui en vend encaisse une prime.</p>
-<p>Du prix d'une option, on déduit la <b>volatilité implicite</b> : l'ampleur des mouvements qui rendrait ce prix juste. Le VIX en est la version la plus connue. À 20, il annonce des mouvements d'environ 1,3 % par jour.</p></div>
-<div><p>Ensuite, on attend un mois et on mesure la <b>volatilité réalisée</b>, celle qui est arrivée. L'écart entre les deux est la prime de volatilité, le prix de la peur.</p>
-<p>Le mois médian, cette prime vaut <b>[[median_points|1]] points</b>. Mais entre février et mars 2020, la perte est de <b>[[worst_points|0]] points</b> : environ [[months_erased|0]] mois ordinaires effacés d'un coup.</p></div></div></section>
+<section id="idea"><h2>An option is an insurance policy, and its price hides a forecast</h2>
+<div class="grid"><div><p>A car insurer charges more than the average cost of accidents. The extra pays for the risk it carries. Options work the same way: people who fear a fall buy them, and those who sell them collect a premium.</p>
+<p>From the price of an option, we deduce the <b>implied volatility</b>: the size of moves that would make that price fair. The VIX is its best-known version. At 20, it announces moves of about 1.3% per day.</p></div>
+<div><p>We then wait a month and measure the <b>realised volatility</b>, the one that happened. The gap between the two is the volatility premium, the price of fear.</p>
+<p>In the median month, this premium is worth <b>[[median_points|1]] points</b>. But between February and March 2020, the loss is <b>[[worst_points|0]] points</b>: about [[months_erased|0]] ordinary months wiped out at once.</p></div></div></section>
 
-<section id="tests" class="deep"><h2>Cinq questions, posées avant de voir les réponses</h2>
-<p>Le protocole a été enregistré avant le premier calcul de gain. Un « oui » exige un résultat significatif après correction pour cinq tests, et de même signe sur les deux moitiés de la période.</p>
+<section id="tests" class="deep"><h2>Five questions, asked before seeing the answers</h2>
+<p>The protocol was committed before the first gain was computed. A "yes" requires a result that is significant after correcting for five tests, with the same sign in both halves of the period.</p>
 <div class="tests">
-<div class="test"><div><h3>Peut-on récolter la prime après les vrais frais ?</h3><p>On vend chaque mois un call et un put au cours du marché, puis on se couvre tous les jours avec des actions. Le gain baisse avec le temps : [[tests.harvest.halves.2008-2016.value|2+]] % par mois jusqu'en 2016, [[tests.harvest.halves.2017-2025.value|2+]] % ensuite. Environ [[market_share|0]] % de ce gain vient simplement du fait que la bourse a monté. Il se retrouve sur les petites entreprises (IWM), pas sur le Nasdaq (QQQ).</p></div><div><b class="v yes">Oui, mais de moins en moins</b><p>[[tests.harvest.value|2+]] % du montant couvert par mois<br><span class="note">intervalle à 95 % : [[tests.harvest.low|2+]] à [[tests.harvest.high|2+]] ; p corrigé [[tests.harvest.holm|3]]</span></p></div></div>
-<div class="test"><div><h3>Le gain survit-il si le vendeur s'assure contre un krach ?</h3><p>Même vente, mais on achète aussi un put et un call très éloignés, qui limitent la perte. L'assurance absorbe [[insurance_share|0]] % du gain moyen. L'essentiel de la prime ressemble donc au salaire de celui qui accepte de porter le krach.</p></div><div><b class="v no">Pas démontré</b><p>[[tests.insured.value|2+]] % par mois<br><span class="note">intervalle : [[tests.insured.low|2+]] à [[tests.insured.high|2+]] ; plus petit effet visible : [[tests.insured.detectable|2]] %</span></p></div></div>
-<div class="test"><div><h3>La volatilité annoncée dépasse-t-elle en moyenne celle qui arrive ?</h3><p>La plupart des mois, oui. Mais quelques mois pèsent si lourd que la moyenne reste incertaine sur 18 ans. Avec le VIX officiel depuis 1990, donc deux fois plus de recul, elle devient nette : [[history.all.value|1+]] points (<i>t</i> = [[history.all.t|1]]).</p></div><div><b class="v no">Pas démontré sur 2008-2025</b><p>[[tests.premium.value|1+]] point de volatilité<br><span class="note">intervalle : [[tests.premium.low|1+]] à [[tests.premium.high|1+]] ; p corrigé [[tests.premium.holm|2]]</span></p></div></div>
-<div class="test"><div><h3>La peur de la baisse coûte-t-elle plus cher que l'espoir de la hausse ?</h3><p>Les puts affichent une volatilité plus haute, mais les mois de baisse sont aussi plus agités que les mois de hausse. Une fois couverts, ce sont les calls vendus qui rapportent le plus sur le S&amp;P 500 ; sur les petites entreprises, c'est l'inverse.</p></div><div><b class="v no">Pas démontré, plutôt l'inverse</b><p>[[tests.downside.value|1+]] point (put moins call)<br><span class="note">intervalle : [[tests.downside.low|1+]] à [[tests.downside.high|1+]] ; p corrigé [[tests.downside.holm|2]]</span></p></div></div>
-<div class="test"><div><h3>Les options en savent-elles plus que les cours passés ?</h3><p>Un modèle simple, nourri de la volatilité d'hier, de la semaine et du mois, prévoit aussi bien le mois suivant que le VIX. Les deux battent largement l'idée que le mois prochain ressemblera au précédent.</p></div><div><b class="v no">Pas démontré</b><p>erreur de [[forecast.vix|3]] pour le VIX, [[forecast.har|3]] pour le modèle<br><span class="note">mois précédent recopié : [[forecast.last_month|3]] ; p corrigé [[tests.knowledge.holm|2]]</span></p></div></div>
+<div class="test"><div><h3>Can the premium be harvested after real costs?</h3><p>Each month we sell a call and a put at the money, then hedge every day with shares. The gain shrinks over time: [[tests.harvest.halves.2008-2016.value|2+]]% per month up to 2016, [[tests.harvest.halves.2017-2025.value|2+]]% afterwards. About [[market_share|0]]% of this gain simply comes from the fact that the stock market rose. It is also found on small companies (IWM), but not on the Nasdaq (QQQ).</p></div><div><b class="v yes">Yes, but less and less</b><p>[[tests.harvest.value|2+]]% of the amount covered per month<br><span class="note">95% interval: [[tests.harvest.low|2+]] to [[tests.harvest.high|2+]]; corrected p [[tests.harvest.holm|3]]</span></p></div></div>
+<div class="test"><div><h3>Does the gain survive if the seller insures against a crash?</h3><p>Same sale, but we also buy a put and a call far from the current price, which limit the loss. The insurance absorbs [[insurance_share|0]]% of the average gain. Most of the premium therefore looks like the wage of whoever agrees to carry the crash.</p></div><div><b class="v no">Not shown</b><p>[[tests.insured.value|2+]]% per month<br><span class="note">interval: [[tests.insured.low|2+]] to [[tests.insured.high|2+]]; smallest visible effect: [[tests.insured.detectable|2]]%</span></p></div></div>
+<div class="test"><div><h3>Does announced volatility exceed, on average, the one that follows?</h3><p>In most months, yes. But a few months weigh so much that the average remains uncertain over 18 years. With the official VIX since 1990, so twice as much history, it becomes clear: [[history.all.value|1+]] points (<i>t</i> = [[history.all.t|1]]).</p></div><div><b class="v no">Not shown over 2008-2025</b><p>[[tests.premium.value|1+]] volatility points<br><span class="note">interval: [[tests.premium.low|1+]] to [[tests.premium.high|1+]]; corrected p [[tests.premium.holm|2]]</span></p></div></div>
+<div class="test"><div><h3>Does the fear of a fall cost more than the hope of a rise?</h3><p>Puts show a higher volatility, but falling months are also more turbulent than rising ones. Once hedged, it is the calls sold that earn the most on the S&amp;P 500; on small companies, it is the reverse.</p></div><div><b class="v no">Not shown, rather the opposite</b><p>[[tests.downside.value|1+]] points (put minus call)<br><span class="note">interval: [[tests.downside.low|1+]] to [[tests.downside.high|1+]]; corrected p [[tests.downside.holm|2]]</span></p></div></div>
+<div class="test"><div><h3>Do options know more than past prices?</h3><p>A simple model, fed with the volatility of the last day, week and month, forecasts the next month as well as the VIX. Both easily beat the idea that next month will look like the last one.</p></div><div><b class="v no">Not shown</b><p>error of [[forecast.vix|3]] for the VIX, [[forecast.har|3]] for the model<br><span class="note">previous month copied: [[forecast.last_month|3]]; corrected p [[tests.knowledge.holm|2]]</span></p></div></div>
 </div></section>
 
-<section id="couverture"><h2>Avec une meilleure couverture, il reste environ deux tiers du gain</h2>
-<div class="grid"><div><p>Quand la bourse baisse, la volatilité monte. La couverture habituelle l'ignore, et le vendeur garde sans le vouloir un pari sur la hausse. Une seconde couverture (Hull et White, 2017) apprend ce lien sur les trois années passées et le corrige.</p>
-<p>Le pari sur la bourse disparaît presque. Le gain baisse mais reste positif. En revanche, le risque quotidien ne diminue pas : la correction aide un peu les jours calmes et se trompe lors des forts rebonds, comme en mars 2020.</p></div>
-<div><p><b>Peut-on dire que le gain ne vient pas de la hausse de la bourse ?</b> Pas tout à fait. Notre règle, fixée d'avance, exigeait aussi une baisse du risque. L'indice est favorable sur le S&amp;P 500 et les petites entreprises (IWM : [[other.IWM.gain.value|2+]] % par mois), pas sur le Nasdaq (QQQ : [[other.QQQ.gain.value|2+]] %). Depuis 2017, il ne reste que [[better.halves.from_2017.value|2+]] % par mois, soit presque rien.</p></div></div>
-<div class="scroll"><table><thead><tr><th>S&amp;P 500, [[better.months|0]] ventes depuis 2009</th><th>Habituelle</th><th>Corrigée</th></tr></thead><tbody>
-<tr><td>Gain moyen, % par mois</td><td>[[better.gain_black.value|2+]]</td><td>[[better.gain.value|2+]]</td></tr>
-<tr><td>Gain ou perte quand la bourse bouge de 1 %</td><td>[[better.exposure.black.value|2+]]</td><td>[[better.exposure.minimum.value|2+]]</td></tr>
-<tr><td>Écart-type du gain mensuel, %</td><td>[[better.sd.black|2]]</td><td>[[better.sd.minimum|2]]</td></tr></tbody></table></div>
-<p class="note" style="margin-top:14px">Trois tests, p corrigés : exposition réduite, moins de 0,001 ; gain encore positif, [[better_holm.gain_stays|3]] ; risque quotidien réduit, [[better_holm.less_risk|2]] (pas démontré).</p></section>
+<section id="hedging"><h2>With a better hedge, about two thirds of the gain remain</h2>
+<div class="grid"><div><p>When the stock market falls, volatility rises. The usual hedge ignores this, and the seller unintentionally keeps a bet on rising prices. A second hedge (Hull and White, 2017) learns this link from the previous three years and corrects it.</p>
+<p>The bet on the stock market almost disappears. The gain falls but stays positive. Daily risk, however, does not go down: the correction helps a little on calm days and goes wrong during strong rebounds, as in March 2020.</p></div>
+<div><p><b>Can we say that the gain does not come from the rise of the stock market?</b> Not quite. Our rule, set in advance, also required a fall in risk. The evidence is favourable on the S&amp;P 500 and small companies (IWM: [[other.IWM.gain.value|2+]]% per month), but not on the Nasdaq (QQQ: [[other.QQQ.gain.value|2+]]%). Since 2017, only [[better.halves.from_2017.value|2+]]% per month is left, which is almost nothing.</p></div></div>
+<div class="scroll"><table><thead><tr><th>S&amp;P 500, [[better.months|0]] sales since 2009</th><th>Usual</th><th>Corrected</th></tr></thead><tbody>
+<tr><td>Mean gain, % per month</td><td>[[better.gain_black.value|2+]]</td><td>[[better.gain.value|2+]]</td></tr>
+<tr><td>Gain or loss when the stock market moves by 1%</td><td>[[better.exposure.black.value|2+]]</td><td>[[better.exposure.minimum.value|2+]]</td></tr>
+<tr><td>Standard deviation of the monthly gain, %</td><td>[[better.sd.black|2]]</td><td>[[better.sd.minimum|2]]</td></tr></tbody></table></div>
+<p class="note" style="margin-top:14px">Three tests, corrected p: exposure reduced, below 0.001; gain still positive, [[better_holm.gain_stays|3]]; daily risk reduced, [[better_holm.less_risk|2]] (not shown).</p></section>
 
-<section id="levier" class="deep"><h2>Vendez la peur vous-même, et choisissez votre taille</h2>
-<p>Ce sont les vraies opérations de l'étude, frais compris. La taille dit combien de fois votre capital vous couvrez à chaque vente. Les intérêts sur le capital ne sont pas comptés. Le courtier exige un dépôt de garantie, et ferme la position dès que le capital ne le couvre plus.</p>
-<div class="ctl"><div><label for="rule">Courtier</label><select id="rule"><option value="">Aucune exigence</option><option value="m" selected>Exigence minimale (−8 % à +6 %)</option><option value="s">Exigence stricte (−15 % à +15 %)</option></select></div><div><label for="size">Taille : <span id="sizeV"></span></label><input type="range" id="size" min="1" max="20" value="8"></div><label class="c" for="ins"><input type="checkbox" id="ins">Acheter l'assurance contre le krach</label></div>
-<div class="out"><div><span class="big" id="oGrow"></span>par an</div><div><span class="big" id="oFall"></span>pire chute depuis un sommet</div><div><span class="big" id="oWorst"></span><span id="oWhen"></span></div><div><span class="big" id="oForced"></span>fermetures forcées sur [[n_trades|0]] ventes</div></div>
-<svg id="wealth" height="320" role="img" aria-label="Évolution de 100 euros investis"></svg><p class="read" id="wealthRead" aria-live="polite"></p>
-<p class="note">Échelle logarithmique : une même hauteur correspond au même pourcentage. L'histoire n'offre qu'un tirage ; en rebattant les mois par blocs sur dix ans, à taille 10 et sans courtier, le capital tombe sous la moitié dans [[half_lost_10|0]] % des cas.</p>
-<div class="grid" style="margin-top:26px"><div><h3>La fermeture forcée coûte plus qu'elle ne protège</h3><p>À dix fois le capital, l'exigence minimale ferme [[ten_forced|0]] ventes. La croissance passe de [[ten_free|0]] à [[ten_minimal|0]] % par an. Attendre l'échéance aurait été préférable dans plus de huit cas sur dix : le courtier rachète avant les derniers jours, quand il reste de la prime à encaisser.</p></div>
-<div><h3>Le choix du courtier compte autant que la stratégie</h3><p>À cinq fois le capital, l'exigence minimale ne ferme rien. L'exigence stricte ferme [[five_forced|0]] ventes, et la croissance tombe de [[five_free|0]] à [[five_strict|0]] % par an. Un vendeur prudent réduirait sa position avant ; ici, il ne fait rien.</p></div></div></section>
+<section id="leverage" class="deep"><h2>Sell fear yourself, and choose your size</h2>
+<p>These are the study's actual trades, costs included. The size says how many times your capital you cover at each sale. Interest on the capital is not counted. The broker requires a margin deposit, and closes the position as soon as the capital no longer covers it.</p>
+<div class="ctl"><div><label for="rule">Broker</label><select id="rule"><option value="">No requirement</option><option value="m" selected>Minimal requirement (−8% to +6%)</option><option value="s">Strict requirement (−15% to +15%)</option></select></div><div><label for="size">Size: <span id="sizeV"></span></label><input type="range" id="size" min="1" max="20" value="8"></div><label class="c" for="ins"><input type="checkbox" id="ins">Buy insurance against a crash</label></div>
+<div class="out"><div><span class="big" id="oGrow"></span>per year</div><div><span class="big" id="oFall"></span>worst fall from a peak</div><div><span class="big" id="oWorst"></span><span id="oWhen"></span></div><div><span class="big" id="oForced"></span>forced closures out of [[n_trades|0]] sales</div></div>
+<svg id="wealth" height="320" role="img" aria-label="Growth of 100 euros invested"></svg><p class="read" id="wealthRead" aria-live="polite"></p>
+<p class="note">Logarithmic scale: equal heights mean equal percentages. History offers only one draw; when the months are reshuffled in blocks over ten years, at size 10 and with no broker, the capital falls below half in [[half_lost_10|0]]% of cases.</p>
+<div class="grid" style="margin-top:26px"><div><h3>Forced closure costs more than it protects</h3><p>At ten times the capital, the minimal requirement closes [[ten_forced|0]] sales. Growth goes from [[ten_free|0]] to [[ten_minimal|0]]% per year. Waiting for expiry would have been better in more than eight cases out of ten: the broker buys back before the last days, when there is still premium left to collect.</p></div>
+<div><h3>The choice of broker matters as much as the strategy</h3><p>At five times the capital, the minimal requirement closes nothing. The strict requirement closes [[five_forced|0]] sales, and growth falls from [[five_free|0]] to [[five_strict|0]]% per year. A careful seller would cut the position earlier; here, the seller does nothing.</p></div></div></section>
 
-<section id="krachs"><h2>Pendant trois krachs, jour par jour</h2><p>Gain cumulé depuis la vente, en % du montant couvert. Le 3 avril 2025, la position perd 3 % en une séance, sans laisser le temps d'en sortir.</p>
-<div class="key"><span><i style="background:var(--down)"></i>sans assurance</span><span><i style="background:var(--up)"></i>avec assurance</span></div><div class="grid" id="crash"></div></section>
+<section id="crashes"><h2>Through three crashes, day by day</h2><p>Cumulative gain since the sale, in % of the amount covered. On 3 April 2025, the position loses 3% in one session, leaving no time to get out.</p>
+<div class="key"><span><i style="background:var(--down)"></i>without insurance</span><span><i style="background:var(--up)"></i>with insurance</span></div><div class="grid" id="crash"></div></section>
 
-<section id="chute" class="deep"><h2>Sur cette période, les chutes ont été payées plus souvent qu'elles ne sont arrivées</h2>
-<p>Les prix de tous les strikes contiennent une probabilité pour chaque niveau de cours. On la compare à ce qui s'est passé à l'échéance, environ un mois plus tard.</p>
-<div class="key"><span><i style="background:var(--down)"></i>probabilité payée dans les options</span><span><i style="background:var(--up)"></i>fréquence réelle</span></div><svg id="fear" height="270" role="img" aria-label="Probabilité payée et fréquence réelle de chute"></svg>
-<p class="note" style="margin-top:14px">Une chute de plus de 10 % n'est arrivée que [[count10|0]] fois sur [[n10|0]] : l'écart est plausible, pas prouvé (<i>t</i> = [[t10|1]]). Entre 1928 et 2007, ces chutes sont arrivées [[since10|1]] % du temps, une fréquence proche. La probabilité lue dans les prix mélange la prévision et l'aversion au risque ; ce n'est pas une prévision pure.</p></section>
+<section id="falls" class="deep"><h2>Over this period, falls were priced in more often than they happened</h2>
+<p>The prices across all strikes contain a probability for each price level. We compare it with what happened at expiry, about one month later.</p>
+<div class="key"><span><i style="background:var(--down)"></i>probability priced into the options</span><span><i style="background:var(--up)"></i>actual frequency</span></div><svg id="fear" height="270" role="img" aria-label="Priced probability and actual frequency of a fall"></svg>
+<p class="note" style="margin-top:14px">A fall of more than 10% happened only [[count10|0]] times out of [[n10|0]]: the gap is plausible, not proven (<i>t</i> = [[t10|1]]). Between 1928 and 2007, such falls happened [[since10|1]]% of the time, a similar frequency. The probability read from prices mixes the forecast with risk aversion; it is not a pure forecast.</p></section>
 
-<section id="ailleurs"><h2>La même prime existe sur l'or, le pétrole et les obligations</h2><p>Indice de volatilité de chaque marché contre la volatilité des 30 jours suivants, une fois par mois. Moyenne et intervalle à 95 %, en points de volatilité.</p><svg id="else" role="img" aria-label="Prime moyenne par marché"></svg><p class="read" id="elseRead" aria-live="polite"></p>
-<p class="note">Ces marchés n'ont pas tous la même durée d'historique, et ils connaissent les mêmes krachs : ce ne sont pas onze preuves séparées.</p></section>
+<section id="elsewhere"><h2>The same premium exists on gold, oil and bonds</h2><p>Each market's volatility index against the volatility of the following 30 days, once a month. Mean and 95% interval, in volatility points.</p><svg id="else" role="img" aria-label="Average premium by market"></svg><p class="read" id="elseRead" aria-live="polite"></p>
+<p class="note">These markets do not all have the same length of history, and they go through the same crashes: these are not eleven separate pieces of evidence.</p></section>
 
-<section id="controle" class="deep"><h2>Peut-on croire ces chiffres ?</h2>
-<div class="grid"><div><span class="big">[[machine.SPY.correlation|3]]</span><p>de corrélation entre le VIX officiel et celui que nous recalculons depuis les prix d'options, sur [[machine.SPY.days|0]] jours. L'écart médian est de [[machine.SPY.median_gap|1]] point.</p></div>
-<div><span class="big">0, puis 5</span><p>points gagnés dans les marchés simulés, quand on vend la volatilité au juste prix, puis 5 points trop cher. Le moteur retrouve la bonne réponse dans les deux cas.</p></div>
-<div><span class="big">0,98</span><p>de corrélation avec un second calcul, écrit à part, des gains de chaque vente. Il a aussi montré que les deltas livrés avec les données sont faux certains mois de 2009 ; l'étude recalcule les siens.</p></div></div>
-<h3 style="margin-top:22px">Le résultat principal change-t-il si l'on change les règles ?</h3><div class="scroll"><table id="rob"><thead><tr><th>Vente du straddle couvert</th><th>% par mois</th><th>t</th></tr></thead><tbody></tbody></table></div>
-<h3 style="margin-top:32px">Ce que l'étude ne dit pas</h3><ul>
-<li>Les données d'options sont gratuites et viennent d'un miroir public, dont la source première n'est pas établie. Elles collent au VIX officiel, mais ne valent pas une base professionnelle.</li>
-<li>On suppose pouvoir vendre au prix d'achat affiché à 16 h et se couvrir au cours de clôture. Le dépôt de garantie suit deux règles publiques, à volatilité constante ; un courtier peut exiger davantage en pleine crise.</li>
-<li>Les options sur ETF peuvent être exercées avant l'échéance. L'étude les garde toutes jusqu'au bout.</li>
-<li>Dix-huit ans ne contiennent que trois grandes secousses. Tout ce qui concerne les extrêmes repose sur quelques mois.</li></ul>
-<details><summary>Formules utilisées</summary><ul>
-<li><b>Variance implicite</b> : σ²T = 2e<sup>rT</sup> Σ (ΔK/K²) Q(K) − (F/K₀ − 1)², la formule du VIX.</li>
-<li><b>Gain du vendeur de variance</b> : (σ²<sub>implicite</sub> − σ²<sub>réalisée</sub>) / 2σ<sub>implicite</sub>.</li>
-<li><b>Gain d'une option vendue et couverte</b> : environ Σ ½ Γ S² (σ²<sub>implicite</sub> Δt − r²). On gagne quand le marché bouge moins que prévu.</li>
-<li><b>Probabilité de finir sous K</b> : pente du prix du put en fonction de K, sur un smile lissé par SVI.</li></ul></details></section>
-<footer><p class="note">Données du 2 janvier 2008 au 12 décembre 2025, [[n_trades|0]] ventes mensuelles. Sources : chaînes d'options SPY, QQQ et IWM (jeu de P. Dubach, licence MIT) ; indices du Cboe et cours via Yahoo Finance. Code, protocole et limites : <a href="https://github.com/Baptiste-LeTacon/prix-de-la-peur">github.com/Baptiste-LeTacon/prix-de-la-peur</a>. Projet d'apprentissage développé avec Claude, pas un conseil d'investissement.</p></footer>
+<section id="checks" class="deep"><h2>Can these numbers be trusted?</h2>
+<div class="grid"><div><span class="big">[[machine.SPY.correlation|3]]</span><p>correlation between the official VIX and the one we recompute from option prices, over [[machine.SPY.days|0]] days. The median gap is [[machine.SPY.median_gap|1]] points.</p></div>
+<div><span class="big">0, then 5</span><p>points gained in simulated markets, when volatility is sold at its fair price, then 5 points too high. The engine finds the right answer in both cases.</p></div>
+<div><span class="big">0.98</span><p>correlation with a second calculation, written separately, of the gain on each sale. It also showed that the deltas supplied with the data are wrong in some months of 2009; the study recomputes its own.</p></div></div>
+<h3 style="margin-top:22px">Does the main result change if the rules change?</h3><div class="scroll"><table id="rob"><thead><tr><th>Sale of the hedged straddle</th><th>% per month</th><th>t</th></tr></thead><tbody></tbody></table></div>
+<h3 style="margin-top:32px">What the study does not say</h3><ul>
+<li>The option data is free and comes from a public mirror whose primary source is not established. It matches the official VIX closely, but is no substitute for a professional database.</li>
+<li>We assume it is possible to sell at the bid quoted at 4 pm and to hedge at the closing price. The margin deposit follows two public rules, at constant volatility; a broker may require more in the middle of a crisis.</li>
+<li>ETF options can be exercised before expiry. The study holds them all to the end.</li>
+<li>Eighteen years contain only three major shocks. Everything about the extremes rests on a few months.</li></ul>
+<details><summary>Formulas used</summary><ul>
+<li><b>Implied variance</b>: σ²T = 2e<sup>rT</sup> Σ (ΔK/K²) Q(K) − (F/K₀ − 1)², the VIX formula.</li>
+<li><b>Gain of the variance seller</b>: (σ²<sub>implied</sub> − σ²<sub>realised</sub>) / 2σ<sub>implied</sub>.</li>
+<li><b>Gain of an option sold and hedged</b>: about Σ ½ Γ S² (σ²<sub>implied</sub> Δt − r²). The seller gains when the market moves less than expected.</li>
+<li><b>Probability of ending below K</b>: slope of the put price as a function of K, on a smile smoothed with SVI.</li></ul></details></section>
+<footer><p class="note">Data from 2 January 2008 to 12 December 2025, [[n_trades|0]] monthly sales. Sources: SPY, QQQ and IWM option chains (P. Dubach's dataset, MIT licence); Cboe indices and prices via Yahoo Finance. Code, protocol and limits: <a href="https://github.com/Baptiste-LeTacon/prix-de-la-peur">github.com/Baptiste-LeTacon/prix-de-la-peur</a>. A learning project developed with Claude, not investment advice.</p></footer>
 <script>{
 const D=/*DATA*/;
-const $=i=>document.getElementById(i),f=(x,n=1,s)=>(s&&+x.toFixed(n)>0?'+':'')+(+x.toFixed(n)||0).toFixed(n).replace('.',',').replace('-','−');
-const day=s=>new Date(s+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'});
+const $=i=>document.getElementById(i),f=(x,n=1,s)=>(s&&+x.toFixed(n)>0?'+':'')+(+x.toFixed(n)||0).toFixed(n).replace('-','−');
+const day=s=>new Date(s+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
 const T=(x,y,s,a='start',c='')=>`<text x="${x}" y="${y}" text-anchor="${a}" class="${c}">${s}</text>`;
 const L=(x1,y1,x2,y2,c='var(--line)',w=1)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"/>`;
 const near=(e,s,n,l,r)=>{const b=s.getBoundingClientRect();return Math.max(0,Math.min(n-1,Math.floor((e.clientX-b.left-l)/(b.width-l-r)*n)))};
@@ -117,22 +117,22 @@ const drawM=()=>{const W=mS.clientWidth,H=400,l=44,r=4,n=M.length,y=v=>34+(22-v)
  M.forEach((m,i)=>{const p=m.p;if(p==null)return;h+=`<rect data-i="${i}" x="${l+i*bw}" y="${Math.min(y(0),y(p))}" width="${Math.max(bw-(bw>4?1.5:.4),1)}" height="${Math.max(Math.abs(y(p)-y(0)),1)}" fill="var(--${p>0?'up':'down'})"/>`});
  let last='';M.forEach((m,i)=>{const a=m.a.slice(0,4);if(a!==last&&(+a)%(W<600?6:3)===2)h+=T(l+i*bw,H-4,a);last=a});
  const X=i=>l+i*bw,k=d=>M.findIndex(m=>m.a===d),A=k('2020-02-21'),B=k('2008-09-19'),C=k('2025-03-21');
- h+=T(X(A)-10,y(-196),'Mars 2020','end','b')+T(X(A)-10,y(-196)+18,f(M[A].p,0)+' points','end');
- h+=T(X(B)+12,y(-84),'Octobre 2008','start','b')+T(X(B)+12,y(-84)+18,f(M[B].p,0)+' points');
- h+=T(X(C)-8,y(M[C].p)-2,'Avril 2025','end','b')+T(X(C)-8,y(M[C].p)+16,f(M[C].p,0)+' points','end');mS.innerHTML=h};
-hover(mS,M.length,44,4,i=>{const m=M[i];if(m.p==null)return;mS.querySelectorAll('rect').forEach(r=>r.style.opacity=+r.dataset.i===i?1:.45);$('monthsRead').textContent=`${day(m.a)} au ${day(m.b)} : annoncé ${f(m.v)}, réalisé ${f(m.r)}, gain du vendeur ${f(m.p,1,1)} points`});
+ h+=T(X(A)-10,y(-196),'March 2020','end','b')+T(X(A)-10,y(-196)+18,f(M[A].p,0)+' points','end');
+ h+=T(X(B)+12,y(-84),'October 2008','start','b')+T(X(B)+12,y(-84)+18,f(M[B].p,0)+' points');
+ h+=T(X(C)-8,y(M[C].p)-2,'April 2025','end','b')+T(X(C)-8,y(M[C].p)+16,f(M[C].p,0)+' points','end');mS.innerHTML=h};
+hover(mS,M.length,44,4,i=>{const m=M[i];if(m.p==null)return;mS.querySelectorAll('rect').forEach(r=>r.style.opacity=+r.dataset.i===i?1:.45);$('monthsRead').textContent=`${day(m.a)} to ${day(m.b)}: announced ${f(m.v)}, realised ${f(m.r)}, seller's gain ${f(m.p,1,1)} points`});
 mS.addEventListener('pointerleave',()=>mS.querySelectorAll('rect').forEach(r=>r.style.opacity=1));
 const wS=$('wealth');let path=[],dates=[];
 const drawW=()=>{const k=+$('size').value,ins=$('ins').checked,S=D[ins?'protected':'straddle'],Q=D.paths[ins?'protected':'straddle'],rule=$('rule').value;let w=100,top=100,dd=0,wi=0,low=0,forced=0;path=[100];dates=[S[0].a];
  S.forEach((t,i)=>{let lv=k,g=t.g/100;if(rule){const q=Q[i];lv=Math.min(k,1/(1.1*q.need[rule==='m'?0:1]));const j=q.g.findIndex((v,n)=>1+lv*v/1e5<lv*q[rule][n]/1e5);if(j>=0){g=(q.g[j]-q.c[j])/1e5;forced++}}const step=Math.max(lv*g,-1);if(step<low&&w>0){low=step;wi=i}w=Math.max(w*(1+lv*g),0);path.push(w);dates.push(t.b);top=Math.max(top,w);dd=Math.max(dd,1-w/top)});
  const yrs=S.length/12,g=w>0?((w/100)**(1/yrs)-1)*100:-100;
- $('sizeV').textContent=k+' fois le capital';$('oGrow').textContent=f(g,1,1)+' %';$('oFall').textContent=f(-dd*100,0)+' %';$('oWorst').textContent=f(low*100,0)+' %';$('oForced').textContent=forced;$('oWhen').textContent='pire mois, vente du '+day(S[wi].a);
+ $('sizeV').textContent=k+' times the capital';$('oGrow').textContent=f(g,1,1)+'%';$('oFall').textContent=f(-dd*100,0)+'%';$('oWorst').textContent=f(low*100,0)+'%';$('oForced').textContent=forced;$('oWhen').textContent='worst month, sale of '+day(S[wi].a);
  const W=wS.clientWidth,H=320,l=62,r=4,lo=Math.max(Math.min(...path),1),hi=Math.max(...path,150),a=Math.log(lo*.85),b=Math.log(hi*1.1),y=v=>10+(b-Math.log(Math.max(v,1)))/(b-a)*(H-40),x=i=>l+i/(path.length-1)*(W-l-r);let h='';
- for(const v of[1,3,10,30,100,300,1000,3000,10000,30000])if(v>=lo*.85&&v<=hi*1.1)h+=L(l,y(v),W-r,y(v),v===100?'var(--soft)':'var(--line)')+T(l-8,y(v)+4,v.toLocaleString('fr-FR')+' €','end');
+ for(const v of[1,3,10,30,100,300,1000,3000,10000,30000])if(v>=lo*.85&&v<=hi*1.1)h+=L(l,y(v),W-r,y(v),v===100?'var(--soft)':'var(--line)')+T(l-8,y(v)+4,'€'+v.toLocaleString('en-GB'),'end');
  let last='';dates.forEach((d,i)=>{const q=d.slice(0,4);if(q!==last&&(+q)%(W<600?6:3)===2)h+=T(x(i),H-4,q);last=q});
  h+=`<polyline fill="none" stroke="var(--${ins?'up':'down'})" stroke-width="2.5" stroke-linejoin="round" points="${path.map((v,i)=>x(i)+','+y(v)).join(' ')}"/><circle id="dot" r="0" fill="var(--ink)"/>`;wS.innerHTML=h;wS._=(i)=>{$('dot').setAttribute('r',5);$('dot').setAttribute('cx',x(i));$('dot').setAttribute('cy',y(path[i]))};
- $('wealthRead').textContent=w>0?`100 € deviennent ${Math.round(w).toLocaleString('fr-FR')} € en ${f(yrs,0)} ans.`:'Ruine : le capital tombe à zéro.'};
-wS.addEventListener('pointermove',e=>{const i=near(e,wS,path.length,62,4);wS._(i);$('wealthRead').textContent=`${day(dates[i])} : ${Math.round(path[i]).toLocaleString('fr-FR')} €`});
+ $('wealthRead').textContent=w>0?`€100 becomes €${Math.round(w).toLocaleString('en-GB')} in ${f(yrs,0)} years.`:'Ruin: the capital falls to zero.'};
+wS.addEventListener('pointermove',e=>{const i=near(e,wS,path.length,62,4);wS._(i);$('wealthRead').textContent=`${day(dates[i])}: €${Math.round(path[i]).toLocaleString('en-GB')}`});
 $('size').addEventListener('input',drawW);$('ins').addEventListener('change',drawW);$('rule').addEventListener('change',drawW);
 $('crash').innerHTML=D.crashes.map((c,i)=>`<div><h3>${c.name}</h3><svg id="c${i}" height="230" role="img" aria-label="${c.name}"></svg><p class="note" id="cr${i}" style="margin-top:6px"></p></div>`).join('');
 const cum=a=>a.reduce((o,v)=>(o.push(o[o.length-1]+v),o),[0]);
@@ -141,14 +141,14 @@ const drawC=()=>D.crashes.forEach((c,i)=>{const s=$('c'+i),W=s.clientWidth,H=230
  for(const[P,k]of[[B,'up'],[A,'down']])h+=`<polyline fill="none" stroke="var(--${k})" stroke-width="2.5" stroke-linejoin="round" points="${P.map((v,j)=>x(j)+','+y(v)).join(' ')}"/>`;
  const a=A[A.length-1],b=B[B.length-1],gap=Math.abs(y(a)-y(b))<15?(15-Math.abs(y(a)-y(b)))/2:0,u=a<b?1:-1;
  h+=T(W-r+5,y(a)+4+u*gap,f(a),'start','b')+T(W-r+5,y(b)+4-u*gap,f(b),'start','b')+T(l,H-4,day(c.days[0]).slice(0,-5))+T(W-r,H-4,day(c.days[c.days.length-1]).slice(0,-5),'end');s.innerHTML=h;
- let w=c.straddle.indexOf(Math.min(...c.straddle));$('cr'+i).textContent=`Pire séance sans assurance : ${f(c.straddle[w],1)} %, le ${day(c.days[w+1])}.`});
+ let w=c.straddle.indexOf(Math.min(...c.straddle));$('cr'+i).textContent=`Worst session without insurance: ${f(c.straddle[w],1)}%, on ${day(c.days[w+1])}.`});
 const fS=$('fear');
-const drawF=()=>{const W=fS.clientWidth,l=W<560?118:190,r=50,rh=66;let h='';D.fear.forEach((q,i)=>{const y=i*rh+8,k=(W-l-r)/D.fear[D.fear.length-1].priced;h+=T(0,y+24,q.name,'start','b');[[q.priced,'down'],[q.happened,'up']].forEach(([v,c],j)=>{h+=`<rect x="${l}" y="${y+j*22}" width="${v*k}" height="20" rx="3" fill="var(--${c})"/>`+T(l+v*k+7,y+j*22+15,f(v*100,1)+' %','start','b')})});fS.innerHTML=h};
+const drawF=()=>{const W=fS.clientWidth,l=W<560?118:190,r=50,rh=66;let h='';D.fear.forEach((q,i)=>{const y=i*rh+8,k=(W-l-r)/D.fear[D.fear.length-1].priced;h+=T(0,y+24,q.name,'start','b');[[q.priced,'down'],[q.happened,'up']].forEach(([v,c],j)=>{h+=`<rect x="${l}" y="${y+j*22}" width="${v*k}" height="20" rx="3" fill="var(--${c})"/>`+T(l+v*k+7,y+j*22+15,f(v*100,1)+'%','start','b')})});fS.innerHTML=h};
 const eS=$('else');
 const drawE=()=>{const E=D.elsewhere,W=eS.clientWidth,l=W<560?126:190,r=20,rh=34,H=E.length*rh+30,lo=-4,hi=6.5,x=v=>l+(v-lo)/(hi-lo)*(W-l-r);eS.setAttribute('height',H);let h='';
  for(const v of[-4,-2,0,2,4,6])h+=L(x(v),0,x(v),H-26,v?'var(--line)':'var(--ink)')+T(x(v),H-6,f(v,0,1),'middle');
  E.forEach((e,i)=>{const y=i*rh+17,c=e.low>0?'var(--up)':'var(--soft)';h+=`<g data-i="${i}">${T(0,y+5,e.name,'start','b')}${L(x(Math.max(e.low,lo)),y,x(Math.min(e.high,hi)),y,c,3)}<circle cx="${x(e.value)}" cy="${y}" r="6" fill="${c}"/><rect x="0" y="${y-17}" width="${W}" height="${rh}" fill="transparent"/></g>`});eS.innerHTML=h};
-const eRead=e=>{const g=e.target.closest('g');if(!g)return;const q=D.elsewhere[g.dataset.i];$('elseRead').textContent=`${q.name}, depuis ${q.from.slice(0,4)} : ${f(q.value,1,1)} points en moyenne, ${f(q.won*100,0)} % de mois gagnants, pire mois ${f(q.worst,0)}`};
+const eRead=e=>{const g=e.target.closest('g');if(!g)return;const q=D.elsewhere[g.dataset.i];$('elseRead').textContent=`${q.name}, since ${q.from.slice(0,4)}: ${f(q.value,1,1)} points on average, ${f(q.won*100,0)}% winning months, worst month ${f(q.worst,0)}`};
 eS.addEventListener('pointermove',eRead);eS.addEventListener('pointerdown',eRead);
 $('rob').tBodies[0].innerHTML=D.robust.map(q=>`<tr><td>${q.name}</td><td>${f(q.value,2,1)}</td><td>${f(q.t,1)}</td></tr>`).join('');
 const all=()=>{drawM();drawW();drawC();drawF();drawE()};const ro=new ResizeObserver(all);ro.observe(mS);all();

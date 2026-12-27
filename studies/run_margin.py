@@ -1,4 +1,4 @@
-"""Second study: a better hedge and a real margin account. See docs/PROTOCOLE_2.md.
+"""Second study: a better hedge and a real margin account. See docs/PROTOCOL_2.md.
 
 python studies/run_margin.py            every ticker
 python studies/run_margin.py SPY        only the trades of one ticker (parallel runs)
