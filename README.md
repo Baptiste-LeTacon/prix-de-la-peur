@@ -31,8 +31,9 @@ The [protocol](docs/PROTOCOL.md) was written and committed before the first gain
 
 Gains are in % of the amount covered, above the risk-free rate.
 
-**The "yes" has three limits.** The gain is shrinking: +0.38% per month up to 2016, +0.12%
-afterwards, which is no longer significant on its own. About 40% of it comes from the fact that
+**The "yes" has three limits.** The gain looks smaller in recent years: +0.38% per month up to 2016,
++0.12% afterwards, which is not significant on its own. The drop itself is not shown either
+(*t* = −1.5): it could still be chance. About 40% of it comes from the fact that
 the stock market rose over the period. It is also found on small companies (IWM, *t* = 3.7), but
 not on the Nasdaq (QQQ, *t* = 0.5).
 
